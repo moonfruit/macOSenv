@@ -87,9 +87,9 @@
 			<key>config</key>
 			<dict>
 				<key>argument</key>
-				<string>{query}</string>
+				<string></string>
 				<key>passthroughargument</key>
-				<false/>
+				<true/>
 				<key>variables</key>
 				<dict>
 					<key>prevent_display_sleep</key>
@@ -134,7 +134,7 @@
 				<string>// Helpers
 function sfItem(itemObj) {
   return JSON.stringify({
-    rerun: 0.5,
+    rerun: 0.2,
     items: [itemObj]
   })
 }
@@ -152,19 +152,20 @@ function readFile(path) {
 
 function existCoffeeAnchor() {
   const task = $.NSTask.alloc.init
-  const stdout = $.NSPipe.pipe
 
   task.executableURL = $.NSURL.fileURLWithPath("/usr/bin/pgrep")
   task.arguments = ["-f", "coffeecoffee_process_anchor"]
-  task.standardOutput = stdout
+  task.standardOutput = $.NSFileHandle.fileHandleForWritingAtPath("/dev/null") // Ignore STDOUT so it is not printed
   task.launchAndReturnError(false)
 
-  stdout.fileHandleForReading.readDataToEndOfFileAndReturnError(false) // Ignore STDOUT so it is not printed
+  task.waitUntilExit
   return task.terminationStatus === 0
 }
 
 // Main
 function run(argv) {
+  const processAnchor = "coffeecoffee_process_anchor"
+
   // Active
   if (existCoffeeAnchor()) {
     const turnOffTime = readFile(`${envVar("alfred_workflow_cache")}/auto_turn_off_at.txt`)
@@ -175,7 +176,7 @@ function run(argv) {
     return sfItem({
       title: "Turn Off",
       subtitle: subtitle,
-      arg: "off"
+      arg: ["off", processAnchor]
     })
   }
 
@@ -187,7 +188,7 @@ function run(argv) {
     return sfItem({
       title: "Turn On",
       subtitle: "Keep awake indefinitely",
-      arg: "coffeecoffee_process_anchor on",
+      arg: ["on", processAnchor],
       icon: { path: "icon_alt.png" }
     })
   }
@@ -207,7 +208,7 @@ function run(argv) {
   return sfItem({
     title: `Turn On for ${timeoutMinutes} ${plurality}`,
     subtitle: `Keep awake until around ${clock}`,
-    arg: `coffeecoffee_process_anchor ${timeoutMinutes}`,
+    arg: [timeoutMinutes, processAnchor],
     icon: { path: "icon_alt.png" }
   })
 }</string>
@@ -241,27 +242,36 @@ function run(argv) {
 				<key>escaping</key>
 				<integer>0</integer>
 				<key>script</key>
-				<string>readonly arg="${1#coffeecoffee_process_anchor }" # Remove anchor and keep argument
+				<string>function notification {
+  ./notificator --message "${1}" --title "${alfred_workflow_name}"
+}
+
+readonly arg="${1}"
+readonly process_anchor="${2}"
 readonly turn_off_file="${alfred_workflow_cache}/auto_turn_off_at.txt"
 
 trap '[[ -f "${turn_off_file}" ]] &amp;&amp; rm "${turn_off_file}"' EXIT
 
 # Turn off
 if [[ "${arg}" == 'off' ]]; then
-  readonly pgid="$(/usr/bin/pgrep -f 'coffeecoffee_process_anchor')"
+  readonly pgid="$(/usr/bin/pgrep -nf "${process_anchor}")"
   kill -- -"${pgid}"
+  notification 'Turned off'
   exit 0
 fi
 
 # Turn on
 if [[ "${arg}" =~ ^[0-9]+$ ]]; then
   readonly seconds="$(bc &lt;&lt;&lt; "${arg} * 60")"
+  readonly on_until="$(date -v "+${arg}M" '+%H:%M')"
   readonly timeout=('-t' "${seconds}")
 
   mkdir -p "${alfred_workflow_cache}"
-  date -v "+${arg}M" '+%H:%M' &gt; "${turn_off_file}"
+  echo "${on_until}" &gt; "${turn_off_file}"
+  notification "Keeping awake until around ${on_until}"
 else
   readonly timeout=()
+  notification 'Turned on'
 fi
 
 if [[ "${prevent_display_sleep}" == 'true' ]]; then
@@ -270,7 +280,8 @@ else
   readonly display=()
 fi
 
-/usr/bin/caffeinate "${timeout[@]}" "${display[@]}"</string>
+/usr/bin/caffeinate "${timeout[@]}" "${display[@]}"
+notification 'Turned off' # Only runs after caffeinate command exits</string>
 				<key>scriptargtype</key>
 				<integer>1</integer>
 				<key>scriptfile</key>
@@ -299,9 +310,9 @@ fi
 			<key>config</key>
 			<dict>
 				<key>argument</key>
-				<string>{query}</string>
+				<string></string>
 				<key>passthroughargument</key>
-				<false/>
+				<true/>
 				<key>variables</key>
 				<dict>
 					<key>prevent_display_sleep</key>
@@ -395,7 +406,7 @@ Prevent macOS from sleeping via the `coffee` keyword. Optionally give a number w
 	<key>variablesdontexport</key>
 	<array/>
 	<key>version</key>
-	<string>2024.1</string>
+	<string>25.3</string>
 	<key>webaddress</key>
 	<string>https://github.com/vitorgalvao/coffee-coffee-workflow/</string>
 </dict>

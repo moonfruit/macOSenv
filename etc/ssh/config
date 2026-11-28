@@ -34,7 +34,6 @@ Host git.server.gingkoo
     WarnWeakCrypto false
 
 Host 192.168.50.1 asusrouter.com www.asusrouter.com router.asus.com router.home.arpa router.dkmooncat.heiyu.space
-    User moon
     Port 20022
     WarnWeakCrypto false
 
@@ -45,16 +44,10 @@ Host 192.168.50.11 dkmooncat.home.arpa dkmooncat.heiyu.space
 Host 192.168.50.12 aipod.home.arpa aipod.dkmooncat.heiyu.space
     User nvidia
 
-Host debian.dkmooncat.heiyu.space
-    Hostname 63-93f0-eb65-171c-3cf3-0.d.heiyu.space
-
-Host 192.168.50.15 ha.home.arpa homeassistant.local homeassistant.dkmooncat.heiyu.space
-    User hassio
+Host ubuntu.dkmooncat.heiyu.space
+    Hostname dkmooncat.heiyu.space
+    Port 20022
     SetEnv TERM=xterm-256color
-
-Host homeassistant.dkmooncat.heiyu.space
-    Hostname 192.168.50.15
-    ProxyJump 63-93f0-eb65-171c-3cf3-0.d.heiyu.space
  
 Host ibm-aix.lan
     User gpp

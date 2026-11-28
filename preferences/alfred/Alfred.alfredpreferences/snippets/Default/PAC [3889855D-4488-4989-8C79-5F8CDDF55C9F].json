@@ -1,6 +1,7 @@
 {
   "alfredsnippet" : {
     "snippet" : "http:\/\/127.0.0.1:7900\/pac.js",
+    "dontautoexpand" : true,
     "uid" : "3889855D-4488-4989-8C79-5F8CDDF55C9F",
     "name" : "PAC",
     "keyword" : "pac"

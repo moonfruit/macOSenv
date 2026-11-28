@@ -119,6 +119,8 @@ skinparam usecase {
 (curl)-->(libssh2)
 (curl)-->(openssl@4)
 (curl)-->(zstd)
+(curl-impersonate) << dep >>
+(curl-impersonate)-->(ca-certificates)
 (curlie)
 (dav1d) << dep >>
 (delve)
@@ -657,6 +659,7 @@ skinparam usecase {
 (moonfruit/tap/ethr)
 (moonfruit/tap/geo)
 (moonfruit/tap/gotools)
+(moonfruit/tap/graalpy)
 (moonfruit/tap/gwt@2.6)
 (moonfruit/tap/gwt@2.6)-->(openjdk)
 (moonfruit/tap/hghub)
@@ -1095,6 +1098,7 @@ skinparam usecase {
 (yt-dlp)
 (yt-dlp)-->(certifi)
 (yt-dlp)-->(cffi)
+(yt-dlp)-->(curl-impersonate)
 (yt-dlp)-->(deno)
 (yt-dlp)-->(pycparser)
 (yt-dlp)-->(python@3.15)
