@@ -47,7 +47,6 @@ Host 192.168.50.12 aipod.home.arpa aipod.dkmooncat.heiyu.space
 Host ubuntu.dkmooncat.heiyu.space
     Hostname dkmooncat.heiyu.space
     Port 20022
-    SetEnv TERM=xterm-256color
  
 Host ibm-aix.lan
     User gpp
