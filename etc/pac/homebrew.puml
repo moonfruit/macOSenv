@@ -677,6 +677,7 @@ skinparam usecase {
 (moonfruit/tap/openssl@1.0)
 (moonfruit/tap/openssl@1.0)-->(ca-certificates)
 (moonfruit/tap/oracle-instantclient)
+(moonfruit/tap/quota-mux)
 (moonfruit/tap/rea-agents)
 (moonfruit/tap/rea-agents)-->(node)
 (moonfruit/tap/remindctl)
