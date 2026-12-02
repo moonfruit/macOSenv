@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+entry=${0##*/}
+prefix=${BREW_PREFIX:-$(brew --prefix)}
+binary="$prefix/bin/$entry"
+pki="${CADDY_DATA_DIR:-$prefix/var/lib/caddy}/pki/authorities/local"
+config="$HOME/.mitmproxy"
+
+args=()
+while (( $# )); do
+	arg=$1
+	shift
+	case "$arg" in
+		--version|-h|--help) exec "$binary" "$arg" ;;
+		--set=confdir=*) config=${arg#--set=confdir=} ;;
+		--set)
+			if [[ ${1:-} == confdir=* ]]; then
+				config=${1#confdir=}
+				shift
+			else
+				args+=("$arg")
+				if (( $# )); then args+=("$1"); shift; fi
+			fi ;;
+		*) args+=("$arg") ;;
+	esac
+done
+config=${config/#\~\//$HOME/}
+[[ $config == /* ]] || config="$PWD/$config"
+profile="$config/caddy"
+
+umask 077
+helpers="$(dirname "$0")/../etc/mitmproxy"
+"$prefix/bin/python3" "$helpers/prepare.py" "$profile" "$pki" "$prefix/bin/mitmdump"
+exec "$binary" --set "confdir=$profile" ${args[@]+"${args[@]}"}
