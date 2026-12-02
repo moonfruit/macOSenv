@@ -1,0 +1,36 @@
+{
+	auto_https disable_redirects
+	skip_install_trust
+	pki {
+		ca local {
+			name "MoonFruit Local CA"
+			root_cn "MoonFruit Local Root CA"
+			intermediate_cn "MoonFruit Local Intermediate CA"
+		}
+	}
+}
+
+https://moons-macbook-m2.local:8773 {
+	tls internal
+
+	redir /ca /ca/ 308
+
+	handle /ca/root.crt {
+		root * {$XDG_DATA_HOME:/opt/homebrew/var/lib}/caddy/pki/authorities/local
+		rewrite * /root.crt
+		header Content-Type application/x-x509-ca-cert
+		header Cache-Control no-cache
+		file_server
+	}
+
+	handle_path /ca/* {
+		root * {$CADDY_WWW:/opt/homebrew/etc/caddy/www}
+		@sh path *.sh
+		header @sh Content-Type "text/plain; charset=utf-8"
+		file_server
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:3773
+	}
+}
