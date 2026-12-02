@@ -4,6 +4,9 @@
 192.168.50.75
 # Lazycat
 router.dkmooncat.heiyu.space
+# Tailscale
+aipod.baryonyx-betta.ts.net
+dkmooncat.baryonyx-betta.ts.net
 # IBM Cloud
 162.133.134.50
 192.168.10.70
