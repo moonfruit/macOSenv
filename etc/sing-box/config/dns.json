@@ -102,12 +102,6 @@
       { "rule_set": "NetworkProcess", "preferred_by": "BRIDGE", "outbound": "BRIDGE" },
       { "rule_set": "NetworkProcess", "outbound": "DIRECT" },
       // Tailscale
-      {
-        "inbound": "tailscale-ep",
-        "ip_cidr": ["127.0.0.1/32", "::1/128"],
-        "port": 3773,
-        "outbound": "DIRECT"
-      },
       { "preferred_by": "tailscale-ep", "outbound": "tailscale-ep" },
       // Gingkoo
       { "rule_set": "GingkooDomains", "action": "resolve" },

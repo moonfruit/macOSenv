@@ -1,5 +1,5 @@
 {
-  "$schema": "https://sing-box.sagernet.org/schema.json",
+  "$schema": "https://raw.githubusercontent.com/moonfruit/sing-box/refs/heads/moonfruit/docs/schema.json",
   "endpoints": [
     {
       "type": "tailscale",
@@ -7,7 +7,8 @@
       "hostname": "moons-macbook-sing-box",
       "accept_routes": true,
       "ssh_server": true,
-      "taildrop_directory": "taildrop"
+      "taildrop_directory": "taildrop",
+      "serve": [{ "https": 443, "path": "/", "proxy": "http://127.0.0.1:3773" }]
     }
   ]
 }
