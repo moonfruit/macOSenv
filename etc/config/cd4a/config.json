@@ -1,5 +1,7 @@
 {
   "chromeArg": [
     "--window-size=1440,900"
-  ]
+  ],
+  "usageStatistics": false,
+  "performanceCrux": false
 }

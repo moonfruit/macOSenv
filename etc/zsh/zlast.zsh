@@ -38,6 +38,9 @@ local prepend-path() {
 if [[ $TERM_PROGRAM != ghostty ]]; then
     prepend-path "/Applications/Ghostty.app/Contents/MacOS"
 fi
+if [[ -d "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin" ]]; then
+    prepend-path "/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin"
+fi
 prepend-path "$BREW_PREFIX/opt/uutils-selected/bin"
 prepend-path "$BREW_PREFIX/opt/tscurl/bin"
 prepend-path "$BREW_PREFIX/opt/sing-box-beta/bin"
@@ -54,7 +57,6 @@ prepend-path "$BREW_PREFIX/opt/gawk/libexec/gnubin"
 prepend-path "$BREW_PREFIX/opt/findutils/libexec/gnubin"
 prepend-path "$BREW_PREFIX/opt/file-formula/bin"
 prepend-path "$BREW_PREFIX/opt/curl/bin"
-prepend-path "$HOME/.antigravity-ide/antigravity-ide/bin"
 prepend-path "$HOME/.local/bin"
 prepend-path "$ENV/bin/extern"
 prepend-path "$ENV/bin"
