@@ -692,6 +692,7 @@ skinparam usecase {
 (moonfruit/tap/sing2seq)
 (moonfruit/tap/sonarqube-mcp-server)
 (moonfruit/tap/sonarqube-mcp-server)-->(openjdk)
+(moonfruit/tap/swipt)
 (moonfruit/tap/tongsuo) << dep >>
 (moonfruit/tap/tongsuo)-->(ca-certificates)
 (moonfruit/tap/tscurl)

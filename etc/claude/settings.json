@@ -187,6 +187,12 @@
         "source": "directory",
         "path": "/Users/moon/Workspace.localized/ai/yyskills"
       }
+    },
+    "swipt-skills": {
+      "source": {
+        "source": "github",
+        "repo": "swipt-automation/skills"
+      }
     }
   },
   "language": "简体中文",
