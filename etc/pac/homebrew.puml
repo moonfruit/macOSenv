@@ -660,7 +660,6 @@ skinparam usecase {
 (moonfruit/tap/ethr)
 (moonfruit/tap/geo)
 (moonfruit/tap/gitee)
-(moonfruit/tap/gitee-cli)
 (moonfruit/tap/gotools)
 (moonfruit/tap/graalpy)
 (moonfruit/tap/gwt@2.6)

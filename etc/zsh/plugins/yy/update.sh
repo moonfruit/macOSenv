@@ -9,3 +9,4 @@ cd "${TEMP_DIR:?}"
 
 codex completion zsh >_codex
 copy-if-diff _codex "$DIR"
+echo
