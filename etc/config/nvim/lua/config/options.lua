@@ -18,7 +18,7 @@ vim.g.lazyvim_python_lsp = "basedpyright"
 vim.g.lazyvim_ts_lsp = "tsgo"
 
 vim.opt.clipboard = ""
-vim.opt.colorcolumn = { 80, 120 }
+vim.opt.colorcolumn = "80,120"
 vim.opt.fileencodings = { "ucs-bom", "utf-8", "gb18030", "big5", "default", "latin1" }
 vim.opt.list = true
 vim.opt.listchars = "tab:<->,trail:.,nbsp:+,extends:>,precedes:<"

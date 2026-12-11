@@ -395,6 +395,7 @@ skinparam usecase {
 (imagemagick-full)-->(openjpeg)
 (imagemagick-full)-->(webp)
 (imagemagick-full)-->(xz)
+(imagemagick-full)-->(zstd)
 (imath) << dep >>
 (iperf3)
 (iperf3)-->(openssl@4)

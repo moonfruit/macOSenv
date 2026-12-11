@@ -156,14 +156,13 @@ registry.refresh(function()
             if pending == 0 then done = true end
         else
             log(pkg.name, "update", (current or "<none>") .. " -> " .. latest)
-            local handle = pkg:install()
-            handle:once("closed", function()
+            pkg:install({}, function(success, result)
                 pending = pending - 1
-                if pkg:is_installed() then
+                if success then
                     log(pkg.name, "update", C.ok .. "ok" .. C.reset
                         .. " (" .. (current or "<none>") .. " -> " .. latest .. ")")
                 else
-                    log(pkg.name, "update", C.err .. "FAILED" .. C.reset)
+                    log(pkg.name, "update", C.err .. "FAILED" .. C.reset .. ": " .. tostring(result))
                 end
                 if pending == 0 then done = true end
             end)
