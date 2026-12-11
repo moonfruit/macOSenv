@@ -1,6 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/moonfruit/sing-box/refs/heads/moonfruit/docs/schema.json",
   "experimental": {
+    // "observability": { "enabled": true },
     "urltest_unified_delay": true
   }
 }
+// vim: ft=jsonc
