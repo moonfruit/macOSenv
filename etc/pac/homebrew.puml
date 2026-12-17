@@ -1087,8 +1087,10 @@ skinparam usecase {
 (whisper.cpp)-->(sdl2-compat)
 (wildfly-as)
 (wildfly-as)-->(openjdk)
+(workerd) << dep >>
 (wrangler)
 (wrangler)-->(node)
+(wrangler)-->(workerd)
 (x264) << dep >>
 (x265) << dep >>
 (xcodegen)
