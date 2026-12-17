@@ -6,7 +6,6 @@ alias cat='batp'
 
 # compdef
 compdef _eza ezaf tree
-compdef _precommand dark
 compdef _precommand proxy
 compdef _precommand noproxy
 

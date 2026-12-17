@@ -5,8 +5,12 @@
 # 加载顺序在 ~/.zsh/.p10k.zsh 之后、p10k 主题初始化之前。
 # 与 `p10k configure` 生成的 .p10k.zsh 完全隔离 —— 重新生成配置也不会丢。
 
-# 仅在启用 powerlevel10k 主题时生效（非 iTerm/ghostty 终端走 robbyrussell，无 p10k）
+# 仅在启用 powerlevel10k 主题时生效
 [[ $ZSH_THEME == powerlevel10k/powerlevel10k ]] || return
+
+# Ghostty 的 ANSI 蓝色偏浅，保留目录文字的明暗层次，加深底色。
+typeset -g POWERLEVEL9K_DIR_BACKGROUND='#3d596f'
+typeset -g POWERLEVEL9K_STATUS_ERROR{,_PIPE,_SIGNAL}_FOREGROUND=232
 
 # Docker context 段：
 #   · orbstack，或 endpoint(直接/软链)指向 orbstack 的 socket —— 默认环境，不显示

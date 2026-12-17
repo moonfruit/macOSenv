@@ -1,6 +1,0 @@
-#!/bin/bash
-set -euo pipefail
-source "$ENV/lib/bash/console.sh"
-
-HEXYL="$(brew --prefix)/bin/hexyl"
-exec-solarized "$HEXYL" "$@"

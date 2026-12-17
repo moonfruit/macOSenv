@@ -2,17 +2,9 @@
 # 不用 -e：某一步失败也要把剩下的跑完，最后统一汇总
 set -uo pipefail
 
-PREFIX=()
-if [[ -z "${DARK_ENABLED:-}" ]] && command -v dark &>/dev/null; then
-	PREFIX+=(dark)
-fi
+# 子脚本通过 PROXY_ENABLED 避免重复启用代理。
 if [[ -z "${PROXY_ENABLED:-}" ]] && command -v proxy &>/dev/null; then
-	PREFIX+=(proxy)
-fi
-
-# 在这里包一次就够了，子脚本看到 DARK_ENABLED/PROXY_ENABLED 便不会再套一层
-if ((${#PREFIX[@]})); then
-	exec "${PREFIX[@]}" "$0" "$@"
+	exec proxy "$0" "$@"
 fi
 
 source "$ENV/lib/bash/color.sh"

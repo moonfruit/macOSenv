@@ -41,8 +41,6 @@ alias rguu='rg -uuu'
 alias rgj='rg --type=java'
 alias rgji='rg --type=java --ignore-case'
 
-# alias gotop='gotop -c solarized -r 2s'
-
 # vman() {
 #    env PAGER="/bin/sh -c \"unset PAGER;col -b -x | \
 # vim -R -c 'set ft=man nomod nolist' -c 'map q :q<CR>' \
