@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC1090
 
-# for secrets
-for _secret in secret telegram; do
-	eval "$(sops decrypt "$ENV/etc/secrets/${_secret}.env" |
-		sed -E 's/^([[:space:]]*[[:alnum:]_]+=)/export \1/')"
-done
-unset _secret
+# it2ssh 会把环境变量带到远端。按 Zsh 语法分词并去掉引号，只检查启动命令名。
+local -a _startup_cmd=( "${(@Q)${(z)ZSH_EXECUTION_STRING}}" )
+if [[ ${_startup_cmd[1]:t} != it2ssh ]]; then
+	for _secret in secret telegram; do
+		eval "$(sops decrypt "$ENV/etc/secrets/${_secret}.env" |
+			sed -E 's/^([[:space:]]*[[:alnum:]_]+=)/export \1/')"
+	done
+	unset _secret
+fi
+unset _startup_cmd
 
 # for minimax
 export MINIMAX_API_HOST="https://api.minimaxi.com"

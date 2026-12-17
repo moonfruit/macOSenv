@@ -13,7 +13,10 @@ ZDOTDIR="$HOME/.zsh"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-if [[ -t 1 && ( $TERM_PROGRAM == iTerm.app || $TERM_PROGRAM == ghostty || $TERM_PROGRAM == cmux ) ]]; then
+if [[ -v ZSH_EXECUTION_STRING ]]; then
+    # zsh -ic / -ilc 只执行命令，即使分配了终端也不需要启动信息和提示符。
+    ZSH_THEME=""
+elif [[ -t 1 && ( $TERM_PROGRAM == iTerm.app || $TERM_PROGRAM == ghostty || $TERM_PROGRAM == cmux ) ]]; then
     # Show system information before Powerlevel10k instant prompt.
     if [[ -z $VIMRUNTIM && -z $ARCHEY_DISABLED ]]; then
         "$ENV/bin/archey" -l
