@@ -185,7 +185,7 @@ _arguments "${_arguments_options[@]}" : \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 '::session_id -- Conversation/session id (UUID) or thread name. UUIDs take precedence if it parses. If omitted, use --last to pick the most recent recorded session:_default' \
-'::prompt -- Prompt to send after resuming the session. If `-` is used, read from stdin:' \
+'::prompt -- Prompt to send after resuming. If omitted or `-`, read the prompt from stdin. With an explicit prompt, piped stdin is appended as a `<stdin>` block. If you open a pipe, close it before waiting for output:' \
 && ret=0
 ;;
 (fork)
@@ -220,7 +220,7 @@ _arguments "${_arguments_options[@]}" : \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 ':session_id -- Conversation/session id (UUID) or thread name to fork:_default' \
-'::prompt -- Optional prompt to send after forking. If `-` is used, read from stdin:' \
+'::prompt -- Optional prompt to send after forking. Use `-` to read the prompt from stdin. With an explicit prompt, piped stdin is appended as a `<stdin>` block. If you open a pipe, close it before waiting for output:' \
 && ret=0
 ;;
 (review)
@@ -384,7 +384,7 @@ _arguments "${_arguments_options[@]}" : \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 '::session_id -- Conversation/session id (UUID) or thread name. UUIDs take precedence if it parses. If omitted, use --last to pick the most recent recorded session:_default' \
-'::prompt -- Prompt to send after resuming the session. If `-` is used, read from stdin:' \
+'::prompt -- Prompt to send after resuming. If omitted or `-`, read the prompt from stdin. With an explicit prompt, piped stdin is appended as a `<stdin>` block. If you open a pipe, close it before waiting for output:' \
 && ret=0
 ;;
 (fork)
@@ -419,7 +419,7 @@ _arguments "${_arguments_options[@]}" : \
 '-h[Print help (see more with '\''--help'\'')]' \
 '--help[Print help (see more with '\''--help'\'')]' \
 ':session_id -- Conversation/session id (UUID) or thread name to fork:_default' \
-'::prompt -- Optional prompt to send after forking. If `-` is used, read from stdin:' \
+'::prompt -- Optional prompt to send after forking. Use `-` to read the prompt from stdin. With an explicit prompt, piped stdin is appended as a `<stdin>` block. If you open a pipe, close it before waiting for output:' \
 && ret=0
 ;;
 (review)
@@ -2049,7 +2049,7 @@ _arguments "${_arguments_options[@]}" : \
 _arguments "${_arguments_options[@]}" : \
 '--linux-sandbox-pid-namespace=[Linux PID namespace\: isolate (default) or inherit. Inherit allows signals to other same-UID processes; enable only when provisioning a dedicated environment]:MODE:_default' \
 '--tcp-upstream-proxy=[Require this HTTP CONNECT proxy for raw TCP from the managed SOCKS listener]:HOST:PORT:_default' \
-'--concurrent-requests=[Maximum number of requests to process concurrently on each connection]:COUNT:_default' \
+'--concurrent-requests=[Concurrent requests per connection. Use 1 for sequential processing]:COUNT:_default' \
 '--listen=[Transport endpoint URL. Supported values\: \`ws\://IP\:PORT\` (default), \`stdio\`, \`stdio\://\`, \`stdio-mux\`]:URL:_default' \
 '--ws-auth=[Authentication mode for incoming WebSocket connections]:MODE:(capability-token signed-bearer-token)' \
 '--ws-token-file=[Absolute path to the capability-token file]:PATH:_files' \
