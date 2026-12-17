@@ -48,13 +48,13 @@
 # # Just for example:
 # resize-overlay-duration = 4s 200ms
 
-#theme = light:Rose Pine Dawn,dark:Rose Pine
-#theme = dark:Catppuccin Macchiato,light:Catppuccin Latte
-theme = Ghostty Default Style Dark
+theme = light:Rose Pine Dawn,dark:Ghostty Default Style Dark
+#theme = light:TokyoNight Day,dark:Ghostty Default Style Dark
+#theme = light:Atom One Light,dark:Ghostty Default Style Dark
 
 #font-family = JetBrainsMono Nerd Font
 font-family = Maple Mono NF CN
-font-size = 14
+font-size = 15
 
 window-width = 139
 window-height = 39
