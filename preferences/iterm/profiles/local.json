@@ -1,0 +1,120 @@
+{
+  "Profiles" : [
+    {
+      "Has Hotkey" : false,
+      "Disable Window Resizing" : true,
+      "Command" : "\/Users\/moon\/Workspace.localized\/env\/bin\/szsh",
+      "Rewritable" : true,
+      "Transparency" : 0.061055380851030343,
+      "Option Key Sends" : 0,
+      "Guid" : "3FDAE001-40D5-4238-B15E-02E115ABCA04",
+      "Name" : "simple",
+      "Right Option Key Sends" : 0,
+      "Dynamic Profile Parent GUID" : "550B3BC4-9D90-4016-B342-242B82E83738"
+    },
+    {
+      "Disable Window Resizing" : true,
+      "Rewritable" : true,
+      "Triggers" : [
+
+      ],
+      "Guid" : "38971266-EE9D-462D-8E18-09A21BC3FAB1",
+      "Name" : "btop",
+      "Enable Triggers in Interactive Apps" : false,
+      "Has Hotkey" : false,
+      "Transparency" : 0.061055380851030343,
+      "Dynamic Profile Parent GUID" : "550B3BC4-9D90-4016-B342-242B82E83738",
+      "Custom Command" : "Yes",
+      "Command" : "\/opt\/homebrew\/bin\/btop",
+      "Option Key Sends" : 0,
+      "Right Option Key Sends" : 0
+    },
+    {
+      "Has Hotkey" : false,
+      "Blend" : 0.5,
+      "Dynamic Profile Parent GUID" : "550B3BC4-9D90-4016-B342-242B82E83738",
+      "HotKey Modifier Flags" : 1048576,
+      "HotKey Characters Ignoring Modifiers" : "\u001b",
+      "Option Key Sends" : 0,
+      "Name" : "hotkey",
+      "Triggers" : [
+
+      ],
+      "Height Percentage" : -1,
+      "Window Type" : 2,
+      "Right Option Key Sends" : 0,
+      "HotKey Window Floats" : false,
+      "Rows" : 25,
+      "HotKey Key Code" : 53,
+      "Use Separate Colors for Light and Dark Mode" : true,
+      "Rewritable" : true,
+      "Keyboard Map" : {
+        "0x73-0x100000-0x1-0x1" : {
+          "Version" : 2,
+          "Apply Mode" : 0,
+          "Action" : 10,
+          "Text" : "As",
+          "Escaping" : 2
+        },
+        "0x5a-0x120000-0x6-0x1" : {
+          "Version" : 2,
+          "Apply Mode" : 0,
+          "Action" : 10,
+          "Text" : "AZ",
+          "Escaping" : 2
+        },
+        "0x74-0x100000-0x0" : {
+          "Version" : 2,
+          "Action" : 27,
+          "Text" : "D61C30A8-BD36-4B7C-9833-1C2EAA3D31DE",
+          "Escaping" : 2
+        },
+        "0x7a-0x100000-0x6-0x1" : {
+          "Version" : 2,
+          "Apply Mode" : 0,
+          "Action" : 10,
+          "Text" : "Az",
+          "Escaping" : 2
+        },
+        "0x61-0x100000" : {
+          "Version" : 2,
+          "Apply Mode" : 0,
+          "Action" : 10,
+          "Text" : "Aa",
+          "Escaping" : 2
+        },
+        "0x63-0x100000-0x8-0x1" : {
+          "Version" : 2,
+          "Apply Mode" : 0,
+          "Action" : 10,
+          "Text" : "Ac",
+          "Escaping" : 2
+        }
+      },
+      "Transparency" : 0.29999999999999999,
+      "Screen" : -2,
+      "Space" : -1,
+      "Disable Window Resizing" : true,
+      "Guid" : "D61C30A8-BD36-4B7C-9833-1C2EAA3D31DE",
+      "HotKey Characters" : "\u001b"
+    },
+    {
+      "Disable Window Resizing" : true,
+      "Rewritable" : true,
+      "Triggers" : [
+
+      ],
+      "Guid" : "E3084F07-9E2B-490B-9A15-AFEFC233D871",
+      "Name" : "tmux",
+      "Has Hotkey" : false,
+      "Transparency" : 0.061055380851030343,
+      "Tags" : [
+        "tmux"
+      ],
+      "Dynamic Profile Parent GUID" : "550B3BC4-9D90-4016-B342-242B82E83738",
+      "Show Status Bar" : true,
+      "Option Key Sends" : 0,
+      "Right Option Key Sends" : 0
+    }
+  ]
+}

@@ -1,0 +1,506 @@
+{
+  "Profiles": [
+    {
+      "Name": "ssh",
+      "Guid": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Dynamic Profile Parent GUID": "550B3BC4-9D90-4016-B342-242B82E83738",
+      "Rewritable": true,
+      "Tags": [],
+      "Custom Command": "SSH",
+      "Command": "",
+      "SSH": {
+        "environmentVariablesToCopy": [],
+        "sshIntegration": true,
+        "filesToCopy": []
+      },
+      "Badge Text": "\\(session.username)@\\(session.hostname)",
+      "Disable Window Resizing": true,
+      "Has Hotkey": false,
+      "Keyboard Map": {},
+      "Option Key Sends": 0,
+      "Right Option Key Sends": 0,
+      "Transparency": 0.06105538085103034
+    },
+    {
+      "Name": "app@10.0.6.64",
+      "Guid": "CA1376C5-D429-480F-8A96-6E9A419EA717",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "k3s"
+      ],
+      "Command": "app@10.0.6.64",
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@10.1.2.16",
+      "Guid": "5D149C57-9276-4171-9742-CC342B75DE68",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "sonarqube"
+      ],
+      "Command": "app@10.1.2.16",
+      "Badge Text": "\\(session.profileName)",
+      "Triggers": []
+    },
+    {
+      "Name": "app@10.1.2.34",
+      "Guid": "EFC19CEC-0AED-49A0-AAF5-29B3E976AFC1",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "jenkins"
+      ],
+      "Command": "app@10.1.2.34",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@10.1.2.35",
+      "Guid": "C8F6BE80-3295-4F64-B250-C464D25FBCD7",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "jenkins"
+      ],
+      "Command": "app@10.1.2.35",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@10.1.3.158",
+      "Guid": "2C863FE1-1B04-483A-9207-0081AAC75A8F",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo"
+      ],
+      "Command": "app@10.1.3.158",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@10.1.3.38",
+      "Guid": "1AD48C5F-DEC7-4BA2-90F0-6184765F37B0",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "cnccq"
+      ],
+      "Command": "app@10.1.3.38",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@10.1.3.46",
+      "Guid": "D7FF6EBF-E183-4DC6-86D7-6E342C899E9D",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "cips",
+        "scb"
+      ],
+      "Command": "app@10.1.3.46",
+      "Triggers": []
+    },
+    {
+      "Name": "app@10.1.3.73",
+      "Guid": "CFA8B0C6-E530-4AC6-8854-27AB5DE99628",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "was"
+      ],
+      "Command": "app@10.1.3.73",
+      "Badge Text": "\\(session.profileName)",
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "app@172.32.76.47",
+      "Guid": "3C38B80A-A5D0-4CFA-A6A9-D8608DF9B536",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "jboss"
+      ],
+      "Command": "app@172.32.76.47",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "bes@10.0.2.37",
+      "Guid": "8D3EBA22-2A62-4A82-BE5A-F571C535E8E9",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "dev"
+      ],
+      "Command": "bes@10.0.2.37",
+      "Send Code When Idle": true,
+      "Triggers": []
+    },
+    {
+      "Name": "builder@10.1.3.11",
+      "Guid": "C3D332D9-FBA6-48C4-9BAA-C352AFF7C555",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "builder@10.1.3.11",
+      "Triggers": []
+    },
+    {
+      "Name": "dev@10.1.2.32",
+      "Guid": "4552F4E3-1106-4D30-923D-ED1903F24347",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "dev"
+      ],
+      "Command": "dev@10.1.2.32",
+      "Bound Hosts": [
+        "10.1.2.32"
+      ],
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "dev@10.1.3.52",
+      "Guid": "4E1E41FD-A58E-441A-ADBF-A5628A6B0564",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "java"
+      ],
+      "Command": "dev@10.1.3.52",
+      "Bound Hosts": [
+        "10.1.3.52"
+      ],
+      "Triggers": []
+    },
+    {
+      "Name": "dev@10.1.3.53",
+      "Guid": "C2D9DBAB-0482-4A5F-B48D-07870F6A508B",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "java"
+      ],
+      "Command": "dev@10.1.3.53",
+      "Bound Hosts": [
+        "10.1.3.53"
+      ],
+      "Triggers": []
+    },
+    {
+      "Name": "dmdba@10.0.2.18",
+      "Guid": "26464F80-74A2-49FB-B37F-E0B29ABF1693",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "dameng"
+      ],
+      "Command": "dmdba@10.0.2.18",
+      "Send Code When Idle": true,
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.11",
+      "Guid": "1EF79F31-2F52-4EB5-970B-9D1AF67714C2",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.11",
+      "Bound Hosts": [
+        "10.1.3.11"
+      ],
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.22",
+      "Guid": "3602F289-2529-4779-B0CC-7B1F53A6668B",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "cips"
+      ],
+      "Command": "gpp@10.1.3.22",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.24",
+      "Guid": "C2E50A93-2451-434D-9BF9-8049924F5AC5",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "cips",
+        "db"
+      ],
+      "Command": "gpp@10.1.3.24",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.25",
+      "Guid": "8038A730-CCC5-4554-A6CE-7805109518ED",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "cnaps",
+        "cfet"
+      ],
+      "Command": "gpp@10.1.3.25",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.28",
+      "Guid": "026B7196-BDE8-499F-9F64-9CABEA4E0B9D",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.28",
+      "Triggers": []
+    },
+    {
+      "Name": "app@10.0.3.29",
+      "Guid": "D8BDCCD7-8002-42B6-B0C3-7225D357B1F0",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "cips",
+        "scb"
+      ],
+      "Command": "app@10.0.3.29",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.30",
+      "Guid": "B801BA8D-9623-4D86-BDB5-4C0FD8F69F3C",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.30",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.34",
+      "Guid": "7AD3B4C0-9F01-4DCB-80D9-D92D084357C6",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.34",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.56",
+      "Guid": "D9043A6D-0A17-4193-8D30-6B6167E8D889",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.56",
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.57",
+      "Guid": "8CE7F179-0C9F-4E49-9F1F-1989AFF90930",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c",
+        "debug"
+      ],
+      "Command": "gpp@10.1.3.57",
+      "Send Code When Idle": true,
+      "Triggers": []
+    },
+    {
+      "Name": "gpp@10.1.3.58",
+      "Guid": "83FD6C72-D1E3-4BA5-8589-4170C2BD0574",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "c"
+      ],
+      "Command": "gpp@10.1.3.58",
+      "Send Code When Idle": true,
+      "Triggers": []
+    },
+    {
+      "Name": "moon@192.168.50.1",
+      "Guid": "C6ACED6D-E53A-4113-A6F8-391AD26A624B",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "asus"
+      ],
+      "Command": "192.168.50.1",
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "moon@router.dkmooncat.heiyu.space",
+      "Guid": "0DF5BFF5-74FF-4336-83E8-ADC50AF7DE2D",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "asus",
+        "lazycat"
+      ],
+      "Command": "router.dkmooncat.heiyu.space",
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "moon@ubuntu.dkmooncat.heiyu.space",
+      "Guid": "C6AAEBD9-60FF-4B79-A131-D8F8CDFFB925",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "lazycat"
+      ],
+      "Command": "ubuntu.dkmooncat.heiyu.space",
+      "Title Components": 1,
+      "Load Shell Integration Automatically": true,
+      "Triggers": []
+    },
+    {
+      "Name": "nvidia@aipod.dkmooncat.heiyu.space",
+      "Guid": "33713F25-9B8F-47C0-851A-1F69DB68B0F1",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "lazycat"
+      ],
+      "Command": "aipod.dkmooncat.heiyu.space",
+      "Title Components": 1,
+      "Load Shell Integration Automatically": true,
+      "Triggers": []
+    },
+    {
+      "Name": "jtop@aipod.dkmooncat.heiyu.space",
+      "Guid": "02CA8EE2-8DB7-4615-818B-A2EBDA04EBB9",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "lazycat"
+      ],
+      "Command": "-t aipod.dkmooncat.heiyu.space jtop",
+      "Title Components": 1,
+      "Load Shell Integration Automatically": true,
+      "Triggers": []
+    },
+    {
+      "Name": "oracle@10.0.2.20",
+      "Guid": "4B90675A-956A-46FE-9B8D-21851D1E161B",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "oracle"
+      ],
+      "Command": "oracle@10.0.2.20",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "pmts@10.1.3.38",
+      "Guid": "A9AFE154-D7E2-421B-8F0F-804A3EB236D4",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "pmts",
+        "cnccq"
+      ],
+      "Command": "pmts@10.1.3.38",
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true
+    },
+    {
+      "Name": "root@10.1.2.57",
+      "Guid": "C257AFE3-2ACD-4204-91FE-60FE11B696F6",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "gitlab"
+      ],
+      "Command": "root@10.1.2.57",
+      "Bound Hosts": [
+        "10.1.2.57"
+      ],
+      "Triggers": []
+    },
+    {
+      "Name": "root@10.1.3.96",
+      "Guid": "C63426EA-D888-499E-9DA8-2BF877BE21B0",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "gingkoo",
+        "mysql"
+      ],
+      "Command": "root@10.1.3.96",
+      "Triggers": []
+    },
+    {
+      "Name": "root@dkmooncat.heiyu.space",
+      "Guid": "0FCF1027-3A93-43FD-813B-41D57699F95D",
+      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
+      "Rewritable": true,
+      "Tags": [
+        "home",
+        "lazycat"
+      ],
+      "Command": "dkmooncat.heiyu.space",
+      "Title Components": 1,
+      "Load Shell Integration Automatically": true,
+      "Send Code When Idle": true,
+      "Triggers": []
+    }
+  ]
+}
