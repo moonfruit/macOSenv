@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>moonfruit.t3code</string>
+	<!-- 与 ~/.t3/bin/t3 使用同一入口，直接调用 Electron 才能在 bin.mjs 前传入 dotenv 参数。 -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Applications/T3 Code (Beta).app/Contents/MacOS/T3 Code (Beta)</string>
+		<string>--env-file-if-exists=/Users/moon/.t3/service.env</string>
+		<string>/Applications/T3 Code (Beta).app/Contents/Resources/app.asar/apps/server/dist/bin.mjs</string>
+		<string>serve</string>
+	</array>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>ELECTRON_RUN_AS_NODE</key>
+		<string>1</string>
+		<key>T3CODE_CLI_PATH</key>
+		<string>/Users/moon/.t3/bin/t3</string>
+		<key>T3CODE_HOME</key>
+		<string>/Users/moon/.t3</string>
+		<key>T3CODE_RESOURCE_MONITOR_PATH</key>
+		<string>/Applications/T3 Code (Beta).app/Contents/Resources/resource-monitor/t3-resource-monitor</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/moon</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>ThrottleInterval</key>
+	<integer>5</integer>
+	<key>ExitTimeOut</key>
+	<integer>90</integer>
+	<key>Umask</key>
+	<string>0077</string>
+	<key>StandardOutPath</key>
+	<string>/Users/moon/.t3/userdata/logs/boot-service.log</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/moon/.t3/userdata/logs/boot-service.log</string>
+</dict>
+</plist>
