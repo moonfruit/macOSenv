@@ -4,3 +4,4 @@
 **/secrets/*.ini  diff=sops
 
 etc/claude/settings.json filter=strip-automode
+preferences/iterm/com.googlecode.iterm2.plist filter=strip-iterm-dynamic
