@@ -9,9 +9,7 @@
       "Custom Command": "SSH",
       "Command": "",
       "SSH": {
-        "environmentVariablesToCopy": [],
-        "sshIntegration": true,
-        "filesToCopy": []
+        "sshIntegration": true
       },
       "Badge Text": "\\(session.username)@\\(session.hostname)",
       "Disable Window Resizing": true,
@@ -31,6 +29,9 @@
         "k3s"
       ],
       "Command": "app@10.0.6.64",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -43,6 +44,9 @@
         "sonarqube"
       ],
       "Command": "app@10.1.2.16",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Badge Text": "\\(session.profileName)",
       "Triggers": []
     },
@@ -56,7 +60,9 @@
         "jenkins"
       ],
       "Command": "app@10.1.2.34",
-      "Load Shell Integration Automatically": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -69,7 +75,6 @@
         "jenkins"
       ],
       "Command": "app@10.1.2.35",
-      "Load Shell Integration Automatically": true,
       "Send Code When Idle": true
     },
     {
@@ -81,7 +86,9 @@
         "gingkoo"
       ],
       "Command": "app@10.1.3.158",
-      "Load Shell Integration Automatically": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -94,7 +101,9 @@
         "cnccq"
       ],
       "Command": "app@10.1.3.38",
-      "Load Shell Integration Automatically": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -109,20 +118,10 @@
         "scb"
       ],
       "Command": "app@10.1.3.46",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
-    },
-    {
-      "Name": "app@10.1.3.73",
-      "Guid": "CFA8B0C6-E530-4AC6-8854-27AB5DE99628",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "was"
-      ],
-      "Command": "app@10.1.3.73",
-      "Badge Text": "\\(session.profileName)",
-      "Send Code When Idle": true
     },
     {
       "Name": "app@172.32.76.47",
@@ -134,21 +133,7 @@
         "jboss"
       ],
       "Command": "app@172.32.76.47",
-      "Load Shell Integration Automatically": true,
       "Send Code When Idle": true
-    },
-    {
-      "Name": "bes@10.0.2.37",
-      "Guid": "8D3EBA22-2A62-4A82-BE5A-F571C535E8E9",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "dev"
-      ],
-      "Command": "bes@10.0.2.37",
-      "Send Code When Idle": true,
-      "Triggers": []
     },
     {
       "Name": "builder@10.1.3.11",
@@ -160,6 +145,9 @@
         "c"
       ],
       "Command": "builder@10.1.3.11",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -172,41 +160,13 @@
         "dev"
       ],
       "Command": "dev@10.1.2.32",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Bound Hosts": [
         "10.1.2.32"
       ],
-      "Load Shell Integration Automatically": true,
       "Send Code When Idle": true
-    },
-    {
-      "Name": "dev@10.1.3.52",
-      "Guid": "4E1E41FD-A58E-441A-ADBF-A5628A6B0564",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "java"
-      ],
-      "Command": "dev@10.1.3.52",
-      "Bound Hosts": [
-        "10.1.3.52"
-      ],
-      "Triggers": []
-    },
-    {
-      "Name": "dev@10.1.3.53",
-      "Guid": "C2D9DBAB-0482-4A5F-B48D-07870F6A508B",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "java"
-      ],
-      "Command": "dev@10.1.3.53",
-      "Bound Hosts": [
-        "10.1.3.53"
-      ],
-      "Triggers": []
     },
     {
       "Name": "dmdba@10.0.2.18",
@@ -231,6 +191,9 @@
         "c"
       ],
       "Command": "gpp@10.1.3.11",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Bound Hosts": [
         "10.1.3.11"
       ],
@@ -247,6 +210,9 @@
         "cips"
       ],
       "Command": "gpp@10.1.3.22",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -261,32 +227,9 @@
         "db"
       ],
       "Command": "gpp@10.1.3.24",
-      "Triggers": []
-    },
-    {
-      "Name": "gpp@10.1.3.25",
-      "Guid": "8038A730-CCC5-4554-A6CE-7805109518ED",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "c",
-        "cnaps",
-        "cfet"
-      ],
-      "Command": "gpp@10.1.3.25",
-      "Triggers": []
-    },
-    {
-      "Name": "gpp@10.1.3.28",
-      "Guid": "026B7196-BDE8-499F-9F64-9CABEA4E0B9D",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "c"
-      ],
-      "Command": "gpp@10.1.3.28",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -301,6 +244,9 @@
         "scb"
       ],
       "Command": "app@10.0.3.29",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -313,6 +259,9 @@
         "c"
       ],
       "Command": "gpp@10.1.3.30",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -325,6 +274,9 @@
         "c"
       ],
       "Command": "gpp@10.1.3.34",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -337,20 +289,9 @@
         "c"
       ],
       "Command": "gpp@10.1.3.56",
-      "Triggers": []
-    },
-    {
-      "Name": "gpp@10.1.3.57",
-      "Guid": "8CE7F179-0C9F-4E49-9F1F-1989AFF90930",
-      "Dynamic Profile Parent GUID": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
-      "Rewritable": true,
-      "Tags": [
-        "gingkoo",
-        "c",
-        "debug"
-      ],
-      "Command": "gpp@10.1.3.57",
-      "Send Code When Idle": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Triggers": []
     },
     {
@@ -376,6 +317,9 @@
         "asus"
       ],
       "Command": "192.168.50.1",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -389,6 +333,9 @@
         "lazycat"
       ],
       "Command": "router.dkmooncat.heiyu.space",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -401,8 +348,10 @@
         "lazycat"
       ],
       "Command": "ubuntu.dkmooncat.heiyu.space",
+      "SSH": {
+        "sshIntegration": false
+      },
       "Title Components": 1,
-      "Load Shell Integration Automatically": true,
       "Triggers": []
     },
     {
@@ -416,7 +365,6 @@
       ],
       "Command": "aipod.dkmooncat.heiyu.space",
       "Title Components": 1,
-      "Load Shell Integration Automatically": true,
       "Triggers": []
     },
     {
@@ -430,7 +378,6 @@
       ],
       "Command": "-t aipod.dkmooncat.heiyu.space jtop",
       "Title Components": 1,
-      "Load Shell Integration Automatically": true,
       "Triggers": []
     },
     {
@@ -443,7 +390,9 @@
         "oracle"
       ],
       "Command": "oracle@10.0.2.20",
-      "Load Shell Integration Automatically": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -457,7 +406,9 @@
         "cnccq"
       ],
       "Command": "pmts@10.1.3.38",
-      "Load Shell Integration Automatically": true,
+      "SSH": {
+        "sshIntegration": false
+      },
       "Send Code When Idle": true
     },
     {
@@ -498,7 +449,6 @@
       ],
       "Command": "dkmooncat.heiyu.space",
       "Title Components": 1,
-      "Load Shell Integration Automatically": true,
       "Send Code When Idle": true,
       "Triggers": []
     }

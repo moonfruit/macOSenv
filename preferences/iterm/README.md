@@ -6,7 +6,9 @@
 - `profiles/ssh.json` 的第一项 `ssh` 继承 `default`，统一使用 SSH 模式并开启 SSH Integration，同时管理共用的徽标、按键和窗口设置。父级的 `Command` 留空，单独打开时会进入本地登录 Shell。
 - 各主机继承 `ssh`，在 `Command` 里只填 SSH 参数，例如 `user@host` 或 `-t host jtop`，省略开头的 `ssh`。新增主机时复制一条主机配置，用 `uuidgen` 生成新的 `Guid`，将 `Dynamic Profile Parent GUID` 保持为 `ssh` 的 `Guid`。
 
-某台主机不支持 SSH Integration 时，进入「设置 → 配置文件 → 对应主机 → 通用 → SSH → 配置…」关闭 SSH Integration。该主机会用普通 `ssh` 执行原有参数，其它主机继续继承父级设置。「自动加载 Shell 集成」是独立选项，按主机设置。
+「自动加载 Shell 集成」在 `default` 中统一开启。所有动态 Profile（包括 `jtop`）都继承此设置，新增时也省略 `Load Shell Integration Automatically` 字段。
+
+某台主机不支持 SSH Integration 时，进入「设置 → 配置文件 → 对应主机 → 通用 → SSH → 配置…」关闭 SSH Integration。该主机会用普通 `ssh` 执行原有参数，iTerm2 不会自动向远端加载 Shell 集成。其它主机继续继承父级设置。
 
 启用 SSH Integration 后，iTerm2 会通过 `it2ssh` 启动连接。`etc/zsh/tools.zsh` 检测到启动命令为 `it2ssh` 时，会跳过 `secret.env` 和 `telegram.env` 的解密。这个判断不会清除从父进程继承的环境变量，也不会在已打开的 Shell 中手动运行 `it2ssh` 时重新执行。
 

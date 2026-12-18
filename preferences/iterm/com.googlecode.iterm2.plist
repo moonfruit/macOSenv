@@ -1864,6 +1864,8 @@ Be concise and helpful in all responses.
 				<key>Red Component</key>
 				<real>0.0</real>
 			</dict>
+			<key>Load Shell Integration Automatically</key>
+			<true/>
 			<key>Log Directory</key>
 			<string></string>
 			<key>Match Background Color</key>
