@@ -210,7 +210,7 @@ Be concise and helpful in all responses.
 	<key>BadgeMaxWidthFraction</key>
 	<real>0.5</real>
 	<key>Bidi</key>
-	<false/>
+	<true/>
 	<key>BracketedPasteMode</key>
 	<true/>
 	<key>CheckTestRelease</key>
