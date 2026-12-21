@@ -123,6 +123,8 @@ _arguments "${_arguments_options[@]}" : \
 '*--config=[Deprecated. Override a legacy configuration key]:key=value:_default' \
 '*--enable=[Enable a feature (repeatable)]:FEATURE:_default' \
 '*--disable=[Disable a feature (repeatable)]:FEATURE:_default' \
+'--subagents[Enable subagent tools by default for a new local thread]' \
+'--no-subagents[Disable subagent tools by default for a new local thread]' \
 '--strict-config[Error out when config.toml contains fields that are not recognized by this version of Codex]' \
 '--oss[Use open-source provider]' \
 '(-s --sandbox --dangerously-bypass-approvals-and-sandbox)--approve-for-me[Route approval requests through automatic review using the workspace-write sandbox]' \
@@ -322,6 +324,8 @@ _arguments "${_arguments_options[@]}" : \
 '*--config=[Deprecated. Override a legacy configuration key]:key=value:_default' \
 '*--enable=[Enable a feature (repeatable)]:FEATURE:_default' \
 '*--disable=[Disable a feature (repeatable)]:FEATURE:_default' \
+'--subagents[Enable subagent tools by default for a new local thread]' \
+'--no-subagents[Disable subagent tools by default for a new local thread]' \
 '--strict-config[Error out when config.toml contains fields that are not recognized by this version of Codex]' \
 '--oss[Use open-source provider]' \
 '(-s --sandbox --dangerously-bypass-approvals-and-sandbox)--approve-for-me[Route approval requests through automatic review using the workspace-write sandbox]' \
@@ -975,6 +979,7 @@ esac
 ;;
 (app-server)
 _arguments "${_arguments_options[@]}" : \
+'--log-dir=[Directory for this server'\''s SQLite logs]:DIR:_files -/' \
 '--startup-client-info=[ClientInfo JSON used for configuration/auth request identity]:STARTUP_CLIENT_INFO:_default' \
 '--cloud-skills-snapshot=[Load frozen cloud skills from a JSON snapshot instead of a live skill service]:PATH:_files' \
 '--code-mode-host=[Connect to a remote code-mode host instead of starting a local host]:URL:_default' \

@@ -196,7 +196,7 @@ Be concise and helpful in all responses.
 	<key>AllowClipboardAccess</key>
 	<true/>
 	<key>AlternateMouseScroll</key>
-	<false/>
+	<true/>
 	<key>AlwaysOpenWindowAtStartup</key>
 	<true/>
 	<key>AnimateDimming</key>

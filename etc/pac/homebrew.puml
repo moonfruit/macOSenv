@@ -54,7 +54,6 @@ skinparam usecase {
 (black)
 (black)-->(python@3.15)
 (brotli) << dep >>
-(btop)
 (bun)
 (c-ares) << dep >>
 (ca-certificates) << dep >>
@@ -624,6 +623,7 @@ skinparam usecase {
 (logrotate)-->(popt)
 (lpeg) << dep >>
 (lrzsz)
+(lsoff)
 (lua) << req >>
 (lua-language-server)
 (luacheck)
@@ -655,6 +655,7 @@ skinparam usecase {
 (mlx-c)-->(mlx)
 (mongodb/brew/mongodb-community)
 (moonfruit/tap/browse)
+(moonfruit/tap/btop-glob)
 (moonfruit/tap/ccstatusline)
 (moonfruit/tap/ccstatusline)-->(node)
 (moonfruit/tap/codegraph)
