@@ -190,6 +190,8 @@ brew "imagemagick"
 brew "iperf3"
 # Interactive computing in Python
 brew "ipython"
+# Java language specific implementation of the Language Server Protocol
+brew "jdtls"
 # Lightweight and flexible command-line JSON processor
 brew "jq"
 # JSON enhanced with usability features
@@ -412,6 +414,8 @@ brew "mongodb/brew/mongodb-community", args: ["without-mongodb-database-tools", 
 brew "moonfruit/tap/ccstatusline"
 # Local-first code intelligence for AI agents via MCP
 brew "moonfruit/tap/codegraph"
+# Language server for spell checking source code with CSpell
+brew "moonfruit/tap/cspell-lsp", trusted: true
 # Comprehensive Network Measurement Tool for TCP, UDP & ICMP
 brew "moonfruit/tap/ethr"
 # Manager for geo resources
@@ -426,6 +430,8 @@ brew "moonfruit/tap/impl"
 brew "moonfruit/tap/imsg"
 # Autonomous novel writing cli ai agent
 brew "moonfruit/tap/inkos"
+# Generate Java boilerplate code from annotations
+brew "moonfruit/tap/lombok", trusted: true
 # Utility to list open files with CJK/UTF-8 wide-char fix
 brew "moonfruit/tap/lsof-wchar", trusted: true
 # Client for Lazycat hardware
@@ -581,6 +587,8 @@ cask "keystore-explorer"
 cask "launchcontrol"
 # Client for LazyCat hardware
 cask "lazycat"
+# Standalone XML language server
+cask "moonfruit/tap/lemminx", trusted: true
 # Software for Logitech devices
 cask "logi-options+"
 # Intercept, modify, replay, save HTTP/S traffic

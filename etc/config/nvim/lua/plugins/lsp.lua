@@ -45,8 +45,6 @@ return {
           },
         },
         cspell_ls = {},
-        gradle_ls = {},
-        groovyls = {},
         jsonls = {
           settings = {
             json = {
@@ -105,6 +103,18 @@ return {
         },
       },
     },
+  },
+  {
+    "mfussenegger/nvim-jdtls",
+    optional = true,
+    opts = function(_, opts)
+      -- LazyVim 默认从 Mason 的 jdtls 包加载 Lombok。
+      local prefix = vim.env.HOMEBREW_PREFIX or "/opt/homebrew"
+      opts.cmd = {
+        prefix .. "/bin/jdtls",
+        "--jvm-arg=-javaagent:" .. prefix .. "/opt/lombok/libexec/lombok.jar",
+      }
+    end,
   },
   {
     "nvimtools/none-ls.nvim",

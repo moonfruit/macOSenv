@@ -32,6 +32,7 @@ brew=("$PREFIX/bin/brew")
 readonly -A AUTO_APPROVE_CASKS=(
     ['moonfruit/tap/gmcurl']=binary
     ['moonfruit/tap/hclient-cli']=binary
+    ['moonfruit/tap/lemminx']=binary
     ['moonfruit/tap/rar']=binary
 )
 

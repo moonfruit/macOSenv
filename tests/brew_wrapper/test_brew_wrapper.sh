@@ -57,7 +57,7 @@ fixture() {
     jq '{source:{tap,version}, uninstall_artifacts:[.artifacts[]|del(.target)]}' \
         "$prefix/info-$token.json" >"$prefix/receipt-$token.json"
 }
-for token in rar gmcurl hclient-cli other demo; do mkdir -p "$prefix/Caskroom/$token/1.0"; done
+for token in rar gmcurl hclient-cli lemminx other demo; do mkdir -p "$prefix/Caskroom/$token/1.0"; done
 bin="$prefix/bin"
 rar="$prefix/Caskroom/rar/1.0/rar"
 mkdir -p "$rar"
@@ -66,23 +66,24 @@ for name in rar unrar; do
     ln -s "$rar/$name" "$bin/$name"
 done
 fixture rar '[{"binary":["rar/rar"],"target":"'"$bin"'/rar"},{"binary":["rar/unrar"],"target":"'"$bin"'/unrar"}]'
-for name in gmcurl hclient-cli other; do
+for name in gmcurl hclient-cli lemminx other; do
     touch "$prefix/Caskroom/$name/1.0/$name-arm64"
     ln -s "$prefix/Caskroom/$name/1.0/$name-arm64" "$bin/$name"
     fixture "$name" "[{\"binary\":[\"$name-arm64\",{\"target\":\"$name\"}],\"target\":\"$bin/$name\"}]"
 done
-chmod +x "$bin"/{rar,unrar,gmcurl,hclient-cli,other}
-quarantine "$bin"/{rar,unrar,gmcurl,hclient-cli,other}
+chmod +x "$bin"/{rar,unrar,gmcurl,hclient-cli,lemminx,other}
+quarantine "$bin"/{rar,unrar,gmcurl,hclient-cli,lemminx,other}
 /usr/bin/xattr -w com.apple.quarantine '0381;12345678;;' "$bin/unrar"
 /usr/bin/xattr -w test.preserved yes "$bin/rar"
 STAMP=001 INSTALL_TOKENS=gmcurl "$prefix/bin/brew" install gmcurl >/dev/null
 
 # 全量升级只处理新安装的白名单目标，保留其他扩展属性和 brew 的标准输出。
-out=$(STAMP=002 INSTALL_TOKENS='rar hclient-cli other' "$wrapper" upgrade --yes)
+out=$(STAMP=002 INSTALL_TOKENS='rar hclient-cli lemminx other' "$wrapper" upgrade --yes)
 [[ $out == 'upgrade --yes' ]]
 expect "$approved" "$bin/rar"
 expect '03c1;12345678;;' "$bin/unrar"
 expect "$approved" "$bin/hclient-cli"
+expect "$approved" "$bin/lemminx"
 expect "$pending" "$bin/gmcurl"
 expect "$pending" "$bin/other"
 [[ $(/usr/bin/xattr -p test.preserved "$bin/rar") == yes ]]

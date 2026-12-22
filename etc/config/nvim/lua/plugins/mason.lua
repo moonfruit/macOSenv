@@ -21,6 +21,8 @@ return {
         "clangd",
         -- Copilot
         "copilot",
+        -- CSpell
+        "cspell_ls",
         -- CSS
         "cssls",
         "tailwindcss",
@@ -33,6 +35,8 @@ return {
         "helm_ls",
         -- HTML
         "html",
+        -- Java
+        "jdtls",
         -- Javascript
         "eslint",
         "oxlint",
