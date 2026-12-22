@@ -25,6 +25,7 @@ return {
         "cssls",
         "tailwindcss",
         -- Docker
+        "docker_compose_language_service",
         "dockerls",
         -- Go
         "gopls",
@@ -49,9 +50,12 @@ return {
         "pyright",
         "ruff",
         -- Ruby
+        "rubocop",
         "ruby_lsp",
         -- TOML
         "taplo",
+        -- TypeScript
+        "tsc",
         -- XML
         "lemminx",
         -- YAML

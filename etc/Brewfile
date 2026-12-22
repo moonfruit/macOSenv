@@ -76,6 +76,8 @@ brew "diskonaut"
 brew "dive"
 # Debug versions of system memory management routines
 brew "dmalloc"
+# Language service for Docker Compose documents
+brew "docker-compose-langserver"
 # Language server for Dockerfiles powered by Node, TypeScript, and VSCode
 brew "dockerfile-language-server"
 # Command-line DNS client
@@ -302,6 +304,8 @@ brew "rmux"
 brew "rsync"
 # Powerful, clean, object-oriented scripting language
 brew "ruby", link: false
+# Ruby static code analyzer and formatter, based on the community Ruby style guide
+brew "rubocop"
 # Opinionated language server for Ruby
 brew "ruby-lsp"
 # Extremely fast Python linter, written in Rust
@@ -366,6 +370,8 @@ brew "tomcat@10"
 brew "tomcat@9"
 # Parser generator tool
 brew "tree-sitter-cli"
+# Language for application scale JavaScript development
+brew "typescript"
 # Ultra fast grep with query UI, fuzzy search, archive search, and more
 brew "ugrep"
 # Unpack everything with one command
