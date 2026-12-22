@@ -28,6 +28,13 @@ esac
 
 brew=("$PREFIX/bin/brew")
 
+# 完整 Cask 名称和允许解除隔离的产物类型（binary 或 app）。
+readonly -A NOQUARANTINE=(
+    ['moonfruit/tap/gmcurl']=binary
+    ['moonfruit/tap/hclient-cli']=binary
+    ['moonfruit/tap/rar']=binary
+)
+
 # shellcheck disable=SC2154
 readonly -A NOPROXY=(
     [--formula]=1
@@ -118,8 +125,21 @@ info | abv | install | reinstall | uninstall | remove | rm | upgrade | test)
     ;;
 esac
 
-if [ ${#ARGS[@]} -eq 0 ]; then
-    exec "${brew[@]}" "$@"
-else
-    exec "${brew[@]}" "${ARGS[@]}"
+if ((${#ARGS[@]})); then
+    set -- "${ARGS[@]}"
 fi
+
+case $1 in
+install | reinstall | upgrade)
+    for arg in "$@"; do
+        case $arg in
+        --dry-run | -n | --adopt | --help | -h | --formula | --formulae) exec "${brew[@]}" "$@" ;;
+        esac
+    done
+    # shellcheck source=lib/bash/brew-quarantine.sh
+    source "${BASH_SOURCE[0]%/*}/../lib/bash/brew-quarantine.sh" || exec "${brew[@]}" "$@"
+    brew-with-cask-approval "$@"
+    exit $?
+    ;;
+esac
+exec "${brew[@]}" "$@"
