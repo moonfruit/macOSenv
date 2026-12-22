@@ -28,8 +28,8 @@ esac
 
 brew=("$PREFIX/bin/brew")
 
-# 完整 Cask 名称和允许解除隔离的产物类型（binary 或 app）。
-readonly -A NOQUARANTINE=(
+# 完整 Cask 名称和允许自动批准的产物类型（binary 或 app）。
+readonly -A AUTO_APPROVE_CASKS=(
     ['moonfruit/tap/gmcurl']=binary
     ['moonfruit/tap/hclient-cli']=binary
     ['moonfruit/tap/rar']=binary

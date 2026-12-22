@@ -11,7 +11,7 @@ mkdir -p "$prefix/bin" "$tmp/bin" "$tmp/Applications"
 ln -s "$repo/lib" "$tmp/lib"
 wrapper="$tmp/bin/brew"
 sed -e "s|readonly PREFIX=/opt/homebrew|readonly PREFIX=$prefix|" \
-    -e "/^readonly -A NOQUARANTINE=(/a\
+    -e "/^readonly -A AUTO_APPROVE_CASKS=(/a\
     ['moonfruit/tap/demo']=app" "$repo/bin/brew" >"$wrapper"
 
 cat >"$prefix/bin/brew" <<'EOF'
@@ -33,15 +33,17 @@ exit "${BREW_EXIT:-0}"
 EOF
 chmod +x "$wrapper" "$prefix/bin/brew"
 
+pending='0181;6b24d705;Homebrew Cask;12345678-1234-5678-9ABC-123456789ABC'
+approved='01c1;6b24d705;Homebrew Cask;12345678-1234-5678-9ABC-123456789ABC'
 quarantine() {
-    /usr/bin/xattr -w com.apple.quarantine '0181;0;Homebrew Cask;' "$@"
+    /usr/bin/xattr -w com.apple.quarantine "$pending" "$@"
 }
 expect() {
-    local actual=clear
+    local actual
     [[ -e $2 ]] || {
         echo "missing $2"; exit 1
     }
-    if /usr/bin/xattr -p com.apple.quarantine "$2" &>/dev/null; then actual=isolated; fi
+    actual=$(/usr/bin/xattr -p com.apple.quarantine "$2" 2>/dev/null) || actual=absent
     [[ $actual == "$1" ]] || {
         echo "$2 expected $1, got $actual"; exit 1
     }
@@ -71,59 +73,72 @@ for name in gmcurl hclient-cli other; do
 done
 chmod +x "$bin"/{rar,unrar,gmcurl,hclient-cli,other}
 quarantine "$bin"/{rar,unrar,gmcurl,hclient-cli,other}
+/usr/bin/xattr -w com.apple.quarantine '0381;12345678;;' "$bin/unrar"
 /usr/bin/xattr -w test.preserved yes "$bin/rar"
 STAMP=001 INSTALL_TOKENS=gmcurl "$prefix/bin/brew" install gmcurl >/dev/null
 
 # 全量升级只处理新安装的白名单目标，保留其他扩展属性和 brew 的标准输出。
 out=$(STAMP=002 INSTALL_TOKENS='rar hclient-cli other' "$wrapper" upgrade --yes)
 [[ $out == 'upgrade --yes' ]]
-expect clear "$bin/rar"
-expect clear "$bin/unrar"
-expect clear "$bin/hclient-cli"
-expect isolated "$bin/gmcurl"
-expect isolated "$bin/other"
+expect "$approved" "$bin/rar"
+expect '03c1;12345678;;' "$bin/unrar"
+expect "$approved" "$bin/hclient-cli"
+expect "$pending" "$bin/gmcurl"
+expect "$pending" "$bin/other"
 [[ $(/usr/bin/xattr -p test.preserved "$bin/rar") == yes ]]
 
 out=$(STAMP=003 INSTALL_TOKENS=gmcurl "$wrapper" reinstall --cask gmcurl, and '✔')
 [[ $out == 'reinstall --cask gmcurl' ]]
-expect clear "$bin/gmcurl"
+expect "$approved" "$bin/gmcurl"
+
+# 不改写已批准的值，不为没有隔离属性的文件添加标记，遇到格式异常保留原值。
+/usr/bin/xattr -w com.apple.quarantine '01C1;12345678;Already Approved;' "$bin/rar"
+/usr/bin/xattr -d com.apple.quarantine "$bin/unrar"
+/usr/bin/xattr -w com.apple.quarantine 'invalid;12345678;unknown;' "$bin/hclient-cli"
+STAMP=003a INSTALL_TOKENS='rar hclient-cli' "$wrapper" reinstall --cask rar hclient-cli
+expect '01C1;12345678;Already Approved;' "$bin/rar"
+expect absent "$bin/unrar"
+expect 'invalid;12345678;unknown;' "$bin/hclient-cli"
 
 # 失败、预览、收编已有文件、校验缺失及同名其他 tap 都不能放行。
 quarantine "$bin/gmcurl"
 status=0
 STAMP=004 INSTALL_TOKENS=gmcurl BREW_EXIT=17 "$wrapper" install gmcurl || status=$?
 [[ $status == 17 ]]
-expect isolated "$bin/gmcurl"
+expect "$pending" "$bin/gmcurl"
 for flag in --dry-run --adopt; do
     STAMP="005$flag" INSTALL_TOKENS=gmcurl "$wrapper" install "$flag" gmcurl
-    expect isolated "$bin/gmcurl"
+    expect "$pending" "$bin/gmcurl"
 done
 sed -i.bak 's/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/no_check/' "$prefix/info-gmcurl.json"
 STAMP=006 INSTALL_TOKENS=gmcurl "$wrapper" install gmcurl
-expect isolated "$bin/gmcurl"
+expect "$pending" "$bin/gmcurl"
 mv "$prefix/info-gmcurl.json.bak" "$prefix/info-gmcurl.json"
 sed -i.bak 's|moonfruit/tap|other/tap|' "$prefix/receipt-gmcurl.json"
 STAMP=007 INSTALL_TOKENS=gmcurl "$wrapper" upgrade gmcurl
-expect isolated "$bin/gmcurl"
+expect "$pending" "$bin/gmcurl"
 
 # 一项链接异常时整个 Cask 都跳过，不能先放行第一项。
 touch "$tmp/outside"
 quarantine "$tmp/outside" "$bin/rar"
 ln -sfn "$tmp/outside" "$bin/unrar"
 STAMP=008 INSTALL_TOKENS=rar "$wrapper" install rar
-expect isolated "$tmp/outside"
-expect isolated "$bin/rar"
+expect "$pending" "$tmp/outside"
+expect "$pending" "$bin/rar"
 
 # 仅测试中启用带空格且重命名的 .app。
 app="$tmp/Applications/Demo App.app"
 mkdir -p "$app/Contents"
 touch "$app/Contents/inner"
 ln -s "$tmp/outside" "$app/Contents/link"
+ln "$tmp/outside" "$app/Contents/hard link"
 ln -s "$app" "$prefix/Caskroom/demo/1.0/Demo.app"
-quarantine "$app" "$app/Contents/inner"
+quarantine "$app"
+/usr/bin/xattr -w com.apple.quarantine '00000081;12345678;Helper;' "$app/Contents/inner"
 fixture demo "[{\"app\":[\"Demo.app\",{\"target\":\"Demo App.app\"}],\"target\":\"$app\"}]"
 STAMP=009 INSTALL_TOKENS=demo "$wrapper" install --cask demo
-expect clear "$app"
-expect clear "$app/Contents/inner"
-expect isolated "$tmp/outside"
+expect "$approved" "$app"
+expect '000000c1;12345678;Helper;' "$app/Contents/inner"
+expect absent "$app/Contents"
+expect "$pending" "$tmp/outside"
 echo 'brew wrapper tests passed'
