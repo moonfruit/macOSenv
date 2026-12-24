@@ -20,7 +20,14 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 
 vim.filetype.add({
+  filename = {
+    ["compose.yaml"] = "yaml.docker-compose",
+    ["compose.yml"] = "yaml.docker-compose",
+    ["docker-compose.yaml"] = "yaml.docker-compose",
+    ["docker-compose.yml"] = "yaml.docker-compose",
+  },
   extension = {
+    gotmpl = "gotmpl",
     pc = "esqlc",
     pom = "xml",
   },

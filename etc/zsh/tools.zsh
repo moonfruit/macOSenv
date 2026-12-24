@@ -75,3 +75,6 @@ unset dir
 local script=/usr/local/ibmcloud/autocomplete/zsh_autocomplete
 [[ -f "$script" ]] && . "$script"
 unset script
+
+# for neovim
+ulimit -n 8192

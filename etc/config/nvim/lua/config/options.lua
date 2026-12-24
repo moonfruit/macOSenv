@@ -27,5 +27,5 @@ vim.opt.spelllang = { "en", "cjk" }
 vim.opt.tabstop = 4
 
 if vim.g.neovide then
-  vim.opt.guifont = "JetBrainsMono Nerd Font"
+  vim.opt.guifont = "Maple Mono NF CN"
 end
