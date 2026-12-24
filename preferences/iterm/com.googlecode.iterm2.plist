@@ -2771,6 +2771,10 @@ Be concise and helpful in all responses.
 	</data>
 	<key>WrapDroppedFilenamesInQuotesWhenPasting</key>
 	<false/>
+	<key>com.apple.WebPrivacy.DefaultContentRuleListVersion</key>
+	<string>qrsAAAGhoX68gMF3DI0=</string>
+	<key>com.apple.WebPrivacy.ResourceMonitorURLsVersion</key>
+	<string>qrsAAAGf8zU7oGVPeIw=</string>
 	<key>disableMetalInLowPowerMode</key>
 	<false/>
 	<key>disableMetalWhenUnplugged</key>
