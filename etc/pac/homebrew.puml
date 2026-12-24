@@ -132,6 +132,8 @@ skinparam usecase {
 (diskonaut)
 (dive)
 (dmalloc)
+(docker-compose-langserver)
+(docker-compose-langserver)-->(node)
 (dockerfile-language-server)
 (dockerfile-language-server)-->(node)
 (doge)
@@ -404,6 +406,8 @@ skinparam usecase {
 (jasper) << dep >>
 (jasper)-->(jpeg-turbo)
 (jbig2dec) << dep >>
+(jdtls)
+(jdtls)-->(openjdk)
 (jemalloc) << dep >>
 (jenkins-cli)
 (jpeg-turbo) << dep >>
@@ -654,12 +658,15 @@ skinparam usecase {
 (mlx-c) << dep >>
 (mlx-c)-->(mlx)
 (mongodb/brew/mongodb-community)
+(moonfruit/tap/aseprite)
 (moonfruit/tap/browse)
 (moonfruit/tap/btop-glob)
 (moonfruit/tap/ccstatusline)
 (moonfruit/tap/ccstatusline)-->(node)
 (moonfruit/tap/codegraph)
 (moonfruit/tap/codegraph)-->(node@24)
+(moonfruit/tap/cspell-lsp)
+(moonfruit/tap/cspell-lsp)-->(node)
 (moonfruit/tap/ethr)
 (moonfruit/tap/geo)
 (moonfruit/tap/gitee)
@@ -671,6 +678,8 @@ skinparam usecase {
 (moonfruit/tap/impl)
 (moonfruit/tap/impl)-->(go)
 (moonfruit/tap/imsg)
+(moonfruit/tap/lombok)
+(moonfruit/tap/lombok)-->(openjdk)
 (moonfruit/tap/lsof-wchar)
 (moonfruit/tap/lzc-cli)
 (moonfruit/tap/lzc-cli)-->(node)
@@ -740,6 +749,7 @@ skinparam usecase {
 (netpbm)-->(libtiff)
 (nettle) << dep >>
 (nettle)-->(gmp)
+(ninja) << dep >>
 (node) << req >>
 (node)-->(abseil)
 (node)-->(ada-url)
@@ -938,6 +948,8 @@ skinparam usecase {
 (rubberband) << dep >>
 (rubberband)-->(libsamplerate)
 (rubberband)-->(libsndfile)
+(rubocop)
+(rubocop)-->(ruby)
 (ruby) << req >>
 (ruby)-->(libyaml)
 (ruby)-->(openssl@4)
@@ -1038,6 +1050,7 @@ skinparam usecase {
 (tomcat@9)-->(openjdk)
 (tree-sitter) << dep >>
 (tree-sitter-cli)
+(typescript)
 (ugrep)
 (ugrep)-->(brotli)
 (ugrep)-->(lz4)

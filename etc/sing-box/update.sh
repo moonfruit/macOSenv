@@ -84,7 +84,7 @@ restart-sing() {
 
 h2 Generating config.json
 # Use the beta version of sing-box for config formatting
-SING_BOX=/opt/homebrew/opt/sing-box-beta/bin/sing-box
+SING_BOX=/opt/homebrew/opt/sing-box-ref1nd/bin/sing-box
 if clash-to-sing | "$SING_BOX" format -c /dev/stdin | sing-exec "$SING_RULES/fix-format.py" >zoo.json; then
     copy-if-diff zoo.json "$DIR/config" mark-restart
 fi

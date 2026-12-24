@@ -145,6 +145,8 @@
       // Direct Protocol
       // { "protocol": "stun", "action": "reject" }, // 禁用 STUN
       { "protocol": ["bittorrent", "ntp", "stun"], "outbound": "DIRECT" },
+      // Resolve Domain
+      { "action": "resolve", "match_only": true },
       // Direct Domain
       {
         "rule_set": ["FakeIpBypass", "Private", "Direct", "GeoIP@CN", "GeoSites@CN"],
