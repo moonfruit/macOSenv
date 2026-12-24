@@ -118,21 +118,9 @@
       "serverName": "plugin:engineering:slack"
     }
   ],
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "/Users/moon/Workspace.localized/env/bin/claude-hooks/notification.sh"
-          }
-        ]
-      }
-    ]
-  },
   "statusLine": {
     "type": "command",
-    "command": "/Users/moon/Workspace.localized/env/bin/claude-hooks/ccstatusline.sh",
+    "command": "~/Workspace.localized/env/bin/claude-hooks/ccstatusline.sh",
     "padding": 0
   },
   "enabledPlugins": {
@@ -185,7 +173,7 @@
     "yyskills": {
       "source": {
         "source": "directory",
-        "path": "/Users/moon/Workspace.localized/ai/yyskills"
+        "path": "~/Workspace.localized/ai/yyskills"
       }
     },
     "swipt-skills": {

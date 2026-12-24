@@ -40,13 +40,13 @@
         "id": "124bd31b-61c1-4a57-b8c3-eafc77cfe28b",
         "type": "custom-command",
         "backgroundColor": "bgBrightYellow",
-        "commandPath": "/Users/moon/Workspace.localized/env/bin/claude-hooks/glm-usage.py - usage"
+        "commandPath": "glm-usage.py - usage"
       },
       {
         "id": "ba792c00-5f45-4136-8473-a1b5088e1178",
         "type": "custom-command",
         "backgroundColor": "bgBrightCyan",
-        "commandPath": "/Users/moon/Workspace.localized/env/bin/claude-hooks/glm-usage.py - weekly_usage"
+        "commandPath": "glm-usage.py - weekly_usage"
       }
     ],
     [],

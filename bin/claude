@@ -1,17 +1,10 @@
 #!/usr/bin/env bash
-# Profile 三级回退:
-#   1. 父进程透传的 CLAUDE_PROFILE(覆盖 basename,防止 cmux wrapper 回环时
-#      basename 退化为 "claude" 又被默认改写成 "claude-glm" 而覆盖了原链接名)
-#   2. 默认 claude 改写为 claude-glm(无链接名时走 GLM 配置)
-#   3. 沿用 basename(claude-mini / claude-xiaomi / 等)
+# cmux 回环时调用名会变回 claude，优先沿用第一跳选中的 Profile。
 if [[ -n "${CLAUDE_PROFILE:-}" ]]; then
     NAME="$CLAUDE_PROFILE"
 else
     source "$ENV/lib/bash/native.sh"
     NAME="$(simple-basename "$0")"
-    #if [[ $NAME == "claude" ]]; then
-    #    NAME="claude-glm"
-    #fi
 fi
 
 DEFAULT="$ENV/etc/secrets/claude-3rd.sh"
@@ -63,6 +56,21 @@ if [[ -z $CLAUDE ]]; then
     source "$ENV/lib/bash/project.sh"
     if PROJECT_ROOT=$(project-root 2>/dev/null) && [[ -n $PROJECT_ROOT ]]; then
         cd "$PROJECT_ROOT" || true
+    fi
+
+    # 只在 iTerm 的交互式 CLI 加载状态 Hook，保留代码审查传入的 --settings。
+    claude_interactive_terminal() {
+        [[ -t 0 && -t 1 && ${CLAUDE_CODE_ENTRYPOINT:-cli} == cli ]] || return 1
+        local arg
+        for arg in "$@"; do
+            case "$arg" in
+            --) break ;;
+            -p | --print | --bare | --safe-mode | --restricted | -h | --help | -v | --version) return 1 ;;
+            esac
+        done
+    }
+    if [[ $TERM_PROGRAM == iTerm.app ]] && claude_interactive_terminal "$@" && type -P it2 >/dev/null; then
+        set -- --plugin-dir "$ENV/etc/claude/plugins/iterm2-status" "$@"
     fi
 fi
 

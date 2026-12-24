@@ -4,6 +4,18 @@
       "Name": "ssh",
       "Guid": "C1137DC1-E4AF-4AD3-B6BA-249C53300C43",
       "Dynamic Profile Parent GUID": "550B3BC4-9D90-4016-B342-242B82E83738",
+      "Triggers": [
+        {
+          "regex": "rz waiting to receive.\\*\\*B0100",
+          "action": "MuteCoprocessTrigger",
+          "parameter": "/Users/moon/Workspace.localized/env/bin/iterm2sz.py"
+        },
+        {
+          "regex": "\\*\\*B00000000000000",
+          "action": "MuteCoprocessTrigger",
+          "parameter": "/Users/moon/Workspace.localized/env/bin/iterm2rz.py"
+        }
+      ],
       "Rewritable": true,
       "Tags": [],
       "Custom Command": "SSH",

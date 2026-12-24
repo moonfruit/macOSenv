@@ -9,6 +9,18 @@
       "Option Key Sends" : 0,
       "Guid" : "3FDAE001-40D5-4238-B15E-02E115ABCA04",
       "Name" : "simple",
+      "Triggers" : [
+        {
+          "regex" : "rz waiting to receive.\\*\\*B0100",
+          "action" : "MuteCoprocessTrigger",
+          "parameter" : "/Users/moon/Workspace.localized/env/bin/iterm2sz.py"
+        },
+        {
+          "regex" : "\\*\\*B00000000000000",
+          "action" : "MuteCoprocessTrigger",
+          "parameter" : "/Users/moon/Workspace.localized/env/bin/iterm2rz.py"
+        }
+      ],
       "Right Option Key Sends" : 0,
       "Dynamic Profile Parent GUID" : "550B3BC4-9D90-4016-B342-242B82E83738"
     },

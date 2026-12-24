@@ -72,7 +72,7 @@
         "id": "anthropic-latency",
         "type": "custom-command",
         "color": "cyan",
-        "commandPath": "/opt/homebrew/bin/python3 /Users/moon/Workspace.localized/env/bin/claude-hooks/anthropic-latency.py",
+        "commandPath": "anthropic-latency.py",
         "timeout": 1000
       }
     ],

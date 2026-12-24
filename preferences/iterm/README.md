@@ -18,6 +18,16 @@
 
 修改 `default` 后，如果现有子配置还没刷新，可对任一 JSON 执行 `touch` 触发重新加载。子级显式覆盖的字段会继续使用自己的值。
 
+## Claude Code
+
+只有 `default` 在检测到 `claude` 进程启动和结束时自动进入、退出工作组。工作组保留聊天、差异和代码审查。
+
+`simple` 和 `ssh` 的 `Triggers` 只保留两条文件传输规则。未覆盖 `Triggers` 的主机继承 `ssh` 的规则，显式设置 `"Triggers": []` 的配置仍关闭所有触发器。修改文件传输规则时，需要同步更新 `default`、`simple` 和 `ssh`。新增直接继承 `default` 的 Profile 时，也要显式指定 `Triggers` 才能避免继承工作组。
+
+`bin/claude` 只在 iTerm 的交互式会话中通过 `--plugin-dir` 加载 `iterm2-status`，调用 `it2 handle-agent-hook` 上报状态。状态上报与 Profile 的工作组触发器相互独立，可以和代码审查传入的 `--settings` 共存。T3 Code 直接调用 Homebrew 的 Claude，不加载该插件。`notification.sh` 暂时停用，保留脚本。
+
+iTerm 的安装检查会查找全局 Hook。如提示修复，选择「暂不」即可。重新安装会把 Hook 写回全局设置。排查状态上报时，在 iTerm 中用 `command -v claude` 和 `command -v it2` 确认使用了仓库包装器和 iTerm 自带的工具。
+
 ## 首次加载与验证
 
 首次从自定义设置目录导入配置或更换动态目录时，iTerm2 可能只显示 `default`。用 `defaults read com.googlecode.iterm2 DynamicProfilesPath` 核对本机已读入上面的目录，再按 ⌘Q 完全退出并重新打开 iTerm2。新建窗口不会重新读取启动设置。
