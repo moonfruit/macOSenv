@@ -14,6 +14,7 @@ vim.g.python3_host_prog = local_dir .. "/venv/bin/python3"
 vim.g.ruby_host_prog = local_dir .. "/bin/neovim-ruby-host"
 
 vim.g.ai_cmp = false
+-- vim.g.lazyvim_lua_lsp = "emmylua_ls"
 vim.g.lazyvim_python_lsp = "basedpyright"
 
 vim.opt.clipboard = ""

@@ -47,6 +47,7 @@ return {
         "kotlin_lsp",
         -- Lua
         "lua_ls",
+        "emmylua_ls",
         -- Markdown
         "marksman",
         -- Python

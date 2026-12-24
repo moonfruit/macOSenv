@@ -13,7 +13,6 @@ local function replace_builtins(sources, names)
   end)
 end
 
-
 ---@type LazySpec
 return {
   { "mfussenegger/nvim-lint", enabled = false },
@@ -30,7 +29,7 @@ return {
         "tsx",
         "typst",
         "vue",
-      }
+      },
     },
   },
   {
@@ -51,7 +50,7 @@ return {
               schemas = {
                 {
                   fileMatch = { "wails.json" },
-                  url = lua_dir .. "/schemas/wails-config.v2.json"
+                  url = lua_dir .. "/schemas/wails-config.v2.json",
                 },
               },
             },
@@ -61,7 +60,7 @@ return {
           settings = {
             xml = {
               format = {
-                maxLineWidth = 120, -- This will trigger a error, but it seems to work
+                maxLineWidth = 120,
               },
             },
           },
