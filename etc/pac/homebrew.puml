@@ -143,6 +143,7 @@ skinparam usecase {
 (dtc)-->(libyaml)
 (duf)
 (dust)
+(emmylua_ls)
 (eza)
 (eza)-->(libgit2)
 (fd)
