@@ -45,6 +45,21 @@ alias mmv='noglob zmv -W'
 # for sing-box
 export BOX_API_URL=http://127.0.0.1:9999
 
+# q 默认使用本机 DNS。TCP 53 无法连接时，仅本次查询回退到系统 DNS。
+export Q_DEFAULT_SERVER=127.0.0.1
+function q {
+	setopt localoptions extendedglob
+	# -s 可紧跟地址，也可放在一组无参数的短选项末尾（如 -Ss）。
+	local server_arg=${argv[(I)(@?*|--server|--server=*|-s*|-[xdnNcSwrRiv]##s)]}
+	if (( ! server_arg )) && [[ ${Q_DEFAULT_SERVER:-} == 127.0.0.1 ]] &&
+		! tcping -q -u 100000 127.0.0.1 53; then
+		env -u Q_DEFAULT_SERVER q "$@"
+	else
+		command q "$@"
+	fi
+}
+alias dog=q
+
 # for seqcli
 export SEQCLI_STORAGE_PATH="$ENV/etc/seqcli"
 
