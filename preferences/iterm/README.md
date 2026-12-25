@@ -10,7 +10,7 @@
 
 某台主机不支持 SSH Integration 时，进入「设置 → 配置文件 → 对应主机 → 通用 → SSH → 配置…」关闭 SSH Integration。该主机会用普通 `ssh` 执行原有参数，iTerm2 不会自动向远端加载 Shell 集成。其它主机继续继承父级设置。
 
-启用 SSH Integration 后，iTerm2 会通过 `it2ssh` 启动连接。`etc/zsh/tools.zsh` 检测到启动命令为 `it2ssh` 时，会跳过 `secret.env` 和 `telegram.env` 的解密。这个判断不会清除从父进程继承的环境变量，也不会在已打开的 Shell 中手动运行 `it2ssh` 时重新执行。
+启用 SSH Integration 后，iTerm2 会通过 `it2ssh` 启动连接。`etc/zsh/tools.zsh` 检测到启动命令为 `it2ssh` 时，会跳过 `secrets.env` 和 `telegram.env` 的解密。这个判断不会清除从父进程继承的环境变量，也不会在已打开的 Shell 中手动运行 `it2ssh` 时重新执行。
 
 父配置排在子配置之前。未指定的字段跟随父级，数组和字典按整个字段覆盖。例如 `"Triggers": []` 会关闭父级触发器，`hotkey` 的 `Keyboard Map` 需要同时列出通用按键和专用的 ⌘T。
 

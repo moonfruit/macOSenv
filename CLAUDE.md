@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`bin/`** — 自定义可执行脚本和工具的包装器。许多是符号链接，指向 `package/yyscripts/wrapper.sh` 或 `bin/zoo/` 中的入口点。`bin/zoo/` 下的 `javan` 是多版本 Java/Maven 命令的统一入口（`java8`, `mvn21` 等通过符号链接名称区分版本）。`bin/claude` 及其符号链接变体（`claude-glm`, `claude-mini` 等）根据名称加载对应的 `etc/secret/*.env` 环境变量。
 - **`etc/`** — 各类应用配置：`zsh/`（oh-my-zsh 自定义配置）、`git/`（gitconfig）、`sing-box/`（代理配置，使用分片 JSON）、`ssh/`、`hammerspoon/`、`claude/`、`Brewfile` 等。
 - **`etc/zsh/`** — oh-my-zsh 的 `$ZSH_CUSTOM` 目录。`env.zsh` 设置环境变量，`alias.zsh` 定义别名，`tools.zsh` 配置开发工具，`proxy.zsh` 管理代理。
-- **`etc/secrets/`** — 通过 `sops` 加密的 `.env` 文件。交互式 Zsh 启动时由 `etc/zsh/tools.zsh` 解密并导出 `secret.env` 和 `telegram.env`，启动命令为 `it2ssh` 时跳过这一步。`claude-*.env`、`gemini*.env` 由对应包装器按需加载。规则在仓库根 `.sops.yaml`。
+- **`etc/secrets/`** — 通过 `sops` 加密的 `.env` 文件。交互式 Zsh 启动时由 `etc/zsh/tools.zsh` 解密并导出 `secrets.env` 和 `telegram.env`，启动命令为 `it2ssh` 时跳过这一步。`claude-*.env`、`gemini*.env` 由对应包装器按需加载。规则在仓库根 `.sops.yaml`。
 - **`etc/claude/`** — Claude Code 的全局配置源（`settings.json`、`CLAUDE.md` 等），通过软链同步到 `~/.claude/`。
 - **`lib/bash/`** — 可复用的 bash 函数库，包括 `color.sh`、`docker.sh`、`fs.sh`、`github.sh`、`java.sh`、`json.sh`、`native.sh`，通过 `source` 引入。
 - **`package/`** — Git submodule。zsh 相关在 `package/zsh/` 下（`oh-my-zsh`、`powerlevel10k`、`fast-syntax-highlighting`、`zsh-autosuggestions`、`zsh-history-substring-search`），其余在 `package/` 顶层（`yyscripts`、`archey-osx`、`custom-alfred-iterm-scripts`、`gost`）。

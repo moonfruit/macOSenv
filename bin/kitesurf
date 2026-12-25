@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # kitesurf —— 把 Cloudflare Kitesurf（跑在 Workers 上的云端无头浏览器）接成本地 MCP server。
 #
-# 凭据从 etc/secrets/secret.env 里 sops 解密取出，MCP 客户端的配置里因此不需要出现 token。
+# 凭据从 etc/secrets/secrets.env 里 sops 解密取出，MCP 客户端的配置里因此不需要出现 token。
 # 需要 CLOUDFLARE_ACCOUNT_ID，以及 CLOUDFLARE_KITESURF_TOKEN（没有就回退 CLOUDFLARE_API_TOKEN），
 # token 权限：Browser Rendering (Browser Run) - Edit。
 # 进程环境里已经有的同名变量优先，省掉一次 sops 解密。
@@ -22,7 +22,7 @@ export ENV PATH
 source "$ENV/lib/bash/native.sh"
 
 NAME=$(simple-basename "$0")
-SECRETS="$ENV/etc/secrets/secret.env"
+SECRETS="$ENV/etc/secrets/secrets.env"
 
 MODE=chrome-devtools
 BROWSER=kitesurf
