@@ -52,8 +52,8 @@
       { "domain_suffix": ".heiyu.space", "server": "dns-lazycat" },
       // Home
       { "domain_suffix": [".lan", ".home.arpa"], "server": "dns-home" },
-      // Gingkoo
-      { "domain_suffix": [".server.gingkoo", ".gingkoo.internal"], "server": "dns-gingkoo" },
+      // Gingkoo Private
+      { "rule_set": "GingkooDomains", "server": "dns-gingkoo" },
       // Lan
       { "rule_set": ["Lan", "ExtraLan"], "action": "predefined", "rcode": "NXDOMAIN" },
       // 无 IPv6 时不解析 IPv6 地址
@@ -65,6 +65,10 @@
       },
       // 公共 DNS
       { "rule_set": "PublicDNS", "server": "dns-resolver" },
+      // Gingkoo Public
+      { "domain_suffix": "gingkoo.com", "action": "evaluate", "server": "dns-direct" },
+      { "match_response": true, "response_rcode": "NOERROR", "action": "respond" },
+      { "domain_suffix": "gingkoo.com", "server": "dns-gingkoo" },
       // Fake IP
       { "rule_set": "FakeIpBypass", "server": "dns-direct" },
       {
@@ -123,7 +127,12 @@
       },
       // DNS
       { "action": "sniff" },
-      { "protocol": "dns", "action": "hijack-dns" },
+      {
+        "type": "logical",
+        "mode": "and",
+        "rules": [{ "process_name": "q", "invert": true }, { "protocol": "dns" }],
+        "action": "hijack-dns"
+      },
       // Block DoT/DoH
       {
         "type": "logical",
@@ -146,7 +155,7 @@
       // { "protocol": "stun", "action": "reject" }, // 禁用 STUN
       { "protocol": ["bittorrent", "ntp", "stun"], "outbound": "DIRECT" },
       // Resolve Domain
-      { "action": "resolve", "match_only": true },
+      { "action": "resolve", "route_only": true },
       // Direct Domain
       {
         "rule_set": ["FakeIpBypass", "Private", "Direct", "GeoIP@CN", "GeoSites@CN"],
