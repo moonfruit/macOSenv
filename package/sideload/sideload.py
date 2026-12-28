@@ -16,6 +16,7 @@ import time
 import tty
 import zipfile
 from datetime import UTC, datetime
+from functools import cache
 from pathlib import Path
 
 import sidestore
@@ -485,8 +486,14 @@ def download_ipa(args, entry, current, work):
 
 def choose_ipa(args, current, due, work, udid):
     """优先升级。源不可用时仍可用匹配的原包续签，绝不回退到旧版本。"""
-    if current is None or (args.sign_only and args.ipa and not args.source):
+    if args.ipa and (current is None or (args.sign_only and not args.source)):
         return args.ipa, check_ipa(args.ipa, args.app, None)
+    if current is None:
+        entries = sidestore.versions(args.source, args.app)
+        entry = sidestore.update(entries, None, lambda: ios_version(udid))
+        if not entry:
+            raise ValueError("源中没有兼容当前 iOS 的版本")
+        return download_ipa(args, entry, None, work)
     local = args.ipa or cached_ipa(args.app, current)
     entries = []
     if args.source:
@@ -541,8 +548,7 @@ def preview_swipt(apps, profiles):
             show_installed(identifier, (app["version"], app["bundleVersion"]), profile)
 
 
-def refresh(args, udid, snapshot=None):
-    name = None
+def refresh(args, udid, installed, name=None):
     if not args.app:
         with zipfile.ZipFile(args.ipa) as archive:
             info = metadata(archive)[1]
@@ -550,7 +556,7 @@ def refresh(args, udid, snapshot=None):
             name = info.get("CFBundleDisplayName") or info.get("CFBundleName")
     validate_id(args.app)
     section(name or args.app.rsplit(".", 1)[-1])
-    apps, profiles = snapshot or read_installed(udid)
+    apps, profiles = installed()
     bundle, team, current = resolve_target(
         apps, profiles, args.app, args.team, args.install or bool(args.sign_only and args.ipa)
     )
@@ -611,17 +617,29 @@ def main():
     parser.add_argument("--app", help="原始 Bundle ID，缺省从 IPA 读取")
     parser.add_argument("--source", help="SideStore/AltStore 的 HTTPS 源地址")
     parser.add_argument("--team", help="有多个匹配安装时指定团队 ID")
-    parser.add_argument("--install", action="store_true", help="允许首次安装指定的本地 IPA")
+    parser.add_argument("--install", action="store_true", help="允许首次安装指定的本地 IPA 或源中应用")
+    parser.add_argument(
+        "--target",
+        action="append",
+        nargs=3,
+        metavar=("NAME", "BUNDLE", "SOURCE"),
+        help="批量更新已安装应用，可重复指定名称、原始 Bundle ID 和源地址",
+    )
     parser.add_argument("--swipt", action="store_true", help="同时执行 swipt sideload update")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="只检查设备和更新，不下载 IPA 或安装")
     mode.add_argument("--force", action="store_true", help="立即重签，即使尚未到期")
     mode.add_argument("--sign-only", type=Path, metavar="OUTPUT", help="只输出签名后的 IPA，不安装")
     args = parser.parse_args()
-    if not args.app and not args.ipa:
-        parser.error("需要 IPA 或 --app")
-    if args.install and (not args.ipa or args.source or args.swipt):
-        parser.error("--install 仅用于单独指定的本地 IPA")
+    if args.target:
+        if args.ipa or args.app or args.source or args.install or args.sign_only:
+            parser.error("--target 仅用于批量更新，不能与单应用参数混用")
+        if len({bundle for _, bundle, _ in args.target}) != len(args.target):
+            parser.error("请勿重复指定同一应用")
+    elif not args.app and not args.ipa:
+        parser.error("需要 IPA、--app 或 --target")
+    if args.install and (args.swipt or bool(args.ipa) == bool(args.source)):
+        parser.error("--install 仅用于单个本地 IPA 或指定 --app 和 --source 的应用")
     if args.team and not re.fullmatch("[A-Z0-9]{10}", args.team):
         parser.error("无效的团队 ID")
     section("iPhone 侧载更新" + ("（预览）" if args.dry_run else ""), first=True)
@@ -634,14 +652,18 @@ def main():
     if not udid:
         field("设备状态", "未发现已配对的设备，跳过侧载更新")
         return 0
+
+    # 同一轮只读一次应用和描述文件。安装后的校验始终另外回读真机。
+    @cache
+    def installed():
+        return read_installed(udid)
+
     status = 0
-    snapshot = None
     if args.swipt and not args.sign_only:
         command = ["swipt", "sideload", "update", "-d", args.device]
         try:
-            # 预览时两项共享一次只读查询，重试信息归到设备段。
             if args.dry_run:
-                snapshot = read_installed(udid)
+                snapshot = installed()
                 section("Swipt")
                 field("预览命令", " ".join(command))
                 preview_swipt(*snapshot)
@@ -655,11 +677,14 @@ def main():
                 return 1
             problem(f"Swipt 更新失败：{error}")
             status = 1
-    try:
-        refresh(args, udid, snapshot)
-    except ERRORS as error:
-        problem(f"IPA 更新失败：{error}")
-        return 1
+    for name, bundle, source in args.target or [(None, args.app, args.source)]:
+        task = argparse.Namespace(**vars(args))
+        task.app, task.source = bundle, source
+        try:
+            refresh(task, udid, installed, name)
+        except ERRORS as error:
+            problem(f"{name or 'IPA'} 更新失败：{error}")
+            status = 1
     return status
 
 

@@ -27,6 +27,11 @@ APP = {"bundleIdentifier": BUNDLE, "version": "1.0", "bundleVersion": "9"}
 LATEST = {"version": "1.0", "buildVersion": "10", "downloadURL": "https://example.org/app.ipa"}
 SWIPT_COMMAND = ["swipt", "sideload", "update", "-d", "Moons-iPhone"]
 MISSING_DEVICE = "the device is neither connected to this computer nor found on the local network: test-phone"
+SCREEN = "io.nekohasekai.screensharing"
+SCREEN_SOURCE = "https://github.com/nekohasekai/open-screen-sharing/releases/latest/download/altstore.json"
+SCREEN_ID = f"{SCREEN}.{TEAM}"
+SCREEN_APP = {"bundleIdentifier": SCREEN_ID, "version": "1.1.1", "bundleVersion": "109"}
+SCREEN_ENTRY = dict(LATEST, version="1.1.1", buildVersion="109", minOSVersion="15.0")
 
 
 def profile(bundle=BUNDLE, team=TEAM, age=1):
@@ -40,8 +45,8 @@ def profile(bundle=BUNDLE, team=TEAM, age=1):
     }
 
 
-def ipa(path, build="9", bundle=BASE):
-    info = {"CFBundleIdentifier": bundle, "CFBundleShortVersionString": "1.0", "CFBundleVersion": build}
+def ipa(path, build="9", bundle=BASE, version="1.0"):
+    info = {"CFBundleIdentifier": bundle, "CFBundleShortVersionString": version, "CFBundleVersion": build}
     with zipfile.ZipFile(path, "w") as archive:
         archive.writestr("Payload/Reader.app/Info.plist", plistlib.dumps(info))
     return path
@@ -69,6 +74,118 @@ class SideloadTest(unittest.TestCase):
     def cli(self, *options):
         with patch.object(sys, "argv", ["sideload.py", "-d", "Moons-iPhone", "--app", BASE, *options]):
             return sideload.main()
+
+    def batch(self, *options):
+        argv = [
+            "sideload.py",
+            "-d",
+            "Moons-iPhone",
+            "--swipt",
+            "--target",
+            "Reader",
+            BASE,
+            "https://example.org/source.json",
+            "--target",
+            "Screen Sharing",
+            SCREEN,
+            SCREEN_SOURCE,
+            *options,
+        ]
+        with patch.object(sys, "argv", argv):
+            return sideload.main()
+
+    def test_batch_preview_uses_one_snapshot_and_separate_sources(self):
+        self.driver.side_effect = [[DEVICE], [APP, SCREEN_APP], [profile(), profile(SCREEN_ID)]]
+        with patch.object(sidestore, "versions", side_effect=[[LATEST], [SCREEN_ENTRY]]) as versions:
+            self.assertEqual(self.batch("--dry-run"), 0)
+        self.assertEqual(
+            versions.call_args_list,
+            [call("https://example.org/source.json", BASE), call(SCREEN_SOURCE, SCREEN)],
+        )
+        self.assertEqual([c.args[0] for c in self.driver.call_args_list], ["list", "apps", "profiles"])
+        output = self.out.getvalue()
+        self.assertEqual(output.count("==> Swipt"), 1)
+        self.assertIn("将从源下载", output.split("==> Screen Sharing")[0])
+        self.assertIn("暂不需要续签", output.split("==> Screen Sharing")[1])
+        self.sign.assert_not_called()
+        self.fetch.assert_not_called()
+
+    def test_batch_failure_does_not_block_screen_renewal(self):
+        self.driver.side_effect = [
+            [DEVICE],
+            [APP, SCREEN_APP],
+            [profile(age=6), profile(SCREEN_ID, age=6)],
+            None,
+            [SCREEN_APP],
+            [profile(SCREEN_ID)],
+        ]
+        ipa(sideload.cached_ipa(SCREEN, ("1.1.1", "109")), "109", SCREEN, "1.1.1")
+        self.fetch.side_effect = OSError("offline")
+        with patch.object(sideload, "swipt_attempt", return_value=(0, "")) as attempt:
+            self.assertEqual(self.batch(), 1)
+        attempt.assert_called_once_with(SWIPT_COMMAND)
+        self.assertEqual(self.sign.call_args.args[1:4], (SCREEN, SCREEN_ID, TEAM))
+        self.assertEqual(self.driver.call_args_list[3].args[-1], SCREEN_ID)
+        self.assertIn("安装验证通过", self.out.getvalue())
+
+    def test_batch_renews_both_once_and_verifies_each_install(self):
+        apps = [APP, SCREEN_APP]
+        self.driver.side_effect = [
+            [DEVICE],
+            apps,
+            [profile(age=6), profile(SCREEN_ID, age=6)],
+            None,
+            apps,
+            [profile()],
+            None,
+            apps,
+            [profile(SCREEN_ID)],
+        ]
+        ipa(sideload.cached_ipa(BASE, ("1.0", "9")))
+        ipa(sideload.cached_ipa(SCREEN, ("1.1.1", "109")), "109", SCREEN, "1.1.1")
+        with (
+            patch.object(sideload, "swipt_attempt", return_value=(0, "")) as attempt,
+            patch.object(
+                sidestore, "versions", side_effect=[[dict(LATEST, buildVersion="9")], [SCREEN_ENTRY]]
+            ),
+        ):
+            self.assertEqual(self.batch(), 0, self.err.getvalue())
+        attempt.assert_called_once_with(SWIPT_COMMAND)
+        self.fetch.assert_not_called()
+        self.assertEqual([c.args[2] for c in self.sign.call_args_list], [BUNDLE, SCREEN_ID])
+        calls = self.driver.call_args_list
+        self.assertEqual([c.args[-1] for c in calls if c.args[0] == "install"], [BUNDLE, SCREEN_ID])
+        self.assertEqual(self.out.getvalue().count("安装验证通过"), 2)
+
+    def test_batch_rejects_duplicate_targets_and_first_installs_before_device_access(self):
+        for options in [("--target", "Duplicate", SCREEN, SCREEN_SOURCE), ("--install",)]:
+            with self.subTest(options=options), self.assertRaises(SystemExit) as error:
+                self.batch(*options)
+            self.assertEqual(error.exception.code, 2)
+        self.driver.assert_not_called()
+
+    def test_first_install_from_source_checks_compatibility_and_caches_ipa(self):
+        self.driver.side_effect = [[DEVICE], [APP], [profile()], None, [SCREEN_APP], [profile(SCREEN_ID)]]
+        self.fetch.side_effect = lambda url, dest: ipa(dest, "109", SCREEN, "1.1.1")
+        future = dict(SCREEN_ENTRY, buildVersion="110", minOSVersion="99.0")
+        with (
+            patch.object(sidestore, "versions", return_value=[future, SCREEN_ENTRY]),
+            patch.object(sideload, "ios_version", return_value="27.3.1") as ios,
+        ):
+            self.assertEqual(self.cli("--app", SCREEN, "--source", SCREEN_SOURCE, "--install"), 0)
+        ios.assert_called_once_with(DEVICE["udid"])
+        self.assertEqual(self.sign.call_args.args[1:4], (SCREEN, SCREEN_ID, TEAM))
+        self.assertTrue(sideload.cached_ipa(SCREEN, ("1.1.1", "109")).is_file())
+
+    def test_source_install_requires_compatible_version_and_explicit_opt_in(self):
+        self.driver.side_effect = [[DEVICE], [APP], [profile()]] * 2
+        with patch.object(sidestore, "versions", return_value=[SCREEN_ENTRY]) as versions:
+            self.assertEqual(self.cli("--app", SCREEN, "--source", SCREEN_SOURCE), 1)
+            versions.assert_not_called()
+            with patch.object(sideload, "ios_version", return_value="14.0"):
+                self.assertEqual(self.cli("--app", SCREEN, "--source", SCREEN_SOURCE, "--install"), 1)
+        self.fetch.assert_not_called()
+        self.sign.assert_not_called()
 
     def test_offline(self):
         self.driver.return_value = [

@@ -59,7 +59,7 @@ def update(entries, current, get_os):
     # SideStore 按发布时间倒序排列。最新包要求更高版本的 iOS 时继续找兼容版本。
     os_version = None
     for entry in entries:
-        if not newer(entry, current):
+        if current is not None and not newer(entry, current):
             continue
         if entry.get("minOSVersion") or entry.get("maxOSVersion"):
             if os_version is None:
