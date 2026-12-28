@@ -658,6 +658,7 @@ skinparam usecase {
 (mlx)-->(python@3.15)
 (mlx-c) << dep >>
 (mlx-c)-->(mlx)
+(mole)
 (mongodb/brew/mongodb-community)
 (moonfruit/tap/aseprite)
 (moonfruit/tap/browse)
@@ -705,6 +706,7 @@ skinparam usecase {
 (moonfruit/tap/sonarqube-mcp-server)
 (moonfruit/tap/sonarqube-mcp-server)-->(openjdk)
 (moonfruit/tap/swipt)
+(moonfruit/tap/t3-code-frontend)
 (moonfruit/tap/tongsuo) << dep >>
 (moonfruit/tap/tongsuo)-->(ca-certificates)
 (moonfruit/tap/tscurl)
