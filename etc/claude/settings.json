@@ -138,6 +138,7 @@
     "skill-creator@claude-plugins-official": true,
     "superpowers@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true,
+    "swipt@swipt-skills": false,
     "typescript-lsp@claude-plugins-official": true,
     "typesafe@typesafe-ai": true,
     "jetbrains@yyskills": true
@@ -153,19 +154,22 @@
       "source": {
         "source": "github",
         "repo": "openai/codex-plugin-cc"
-      }
+      },
+      "autoUpdate": true
     },
     "cloudflare": {
       "source": {
         "source": "github",
         "repo": "cloudflare/skills"
-      }
+      },
+      "autoUpdate": true
     },
     "typesafe-ai": {
       "source": {
         "source": "github",
         "repo": "typesafe-ai/skills"
-      }
+      },
+      "autoUpdate": true
     },
     "yyskills": {
       "source": {
@@ -177,7 +181,8 @@
       "source": {
         "source": "github",
         "repo": "swipt-automation/skills"
-      }
+      },
+      "autoUpdate": true
     }
   },
   "language": "简体中文",
