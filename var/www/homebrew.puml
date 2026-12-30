@@ -669,6 +669,7 @@ skinparam usecase {
 (moonfruit/tap/codegraph)-->(node@24)
 (moonfruit/tap/cspell-lsp)
 (moonfruit/tap/cspell-lsp)-->(node)
+(moonfruit/tap/cuttle)
 (moonfruit/tap/ethr)
 (moonfruit/tap/geo)
 (moonfruit/tap/gitee)
