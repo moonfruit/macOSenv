@@ -34,3 +34,12 @@ https://moons-macbook-m2.local:8773 {
 		reverse_proxy 127.0.0.1:3773
 	}
 }
+
+http://:7900 {
+	bind 127.0.0.1 ::1
+	root * {$LOCAL_WWW:/opt/homebrew/etc/caddy/local}
+	file_server browse {
+		index index.html
+		hide .* *.sh *.url *.commit
+	}
+}

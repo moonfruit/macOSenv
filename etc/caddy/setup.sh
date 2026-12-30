@@ -2,13 +2,16 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ENV_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 CADDYFILE_SRC="$SCRIPT_DIR/Caddyfile"
 WWW_SRC="$SCRIPT_DIR/www"
+LOCAL_WWW_SRC="$ENV_DIR/var/www"
 CERT_DIR="$SCRIPT_DIR/cert"
 
 BREW_PREFIX="${BREW_PREFIX:-$(brew --prefix 2>/dev/null || echo /opt/homebrew)}"
 CADDYFILE_DST="$BREW_PREFIX/etc/Caddyfile"
 WWW_DST="$BREW_PREFIX/etc/caddy/www"
+LOCAL_WWW_DST="$BREW_PREFIX/etc/caddy/local"
 CADDY_DATA_DIR="${CADDY_DATA_DIR:-$BREW_PREFIX/var/lib/caddy}"
 PKI_DIR="$CADDY_DATA_DIR/pki/authorities/local"
 
@@ -17,8 +20,8 @@ usage() {
 Usage: $(basename "$0") [command] [options]
 
 Commands:
-  install (default)  创建 Caddyfile 与 www 软链接并导入 Root CA 到 Caddy 运行时目录
-  link               仅创建 Caddyfile 与 /ca 静态页面目录的 Homebrew 软链接
+  install (default)  创建 Caddyfile 与站点目录软链接并导入 Root CA 到 Caddy 运行时目录
+  link               仅创建 Caddyfile 与站点目录的 Homebrew 软链接
   import             仅将 $CERT_DIR 下的 Root CA 解密并导入到 Caddy 运行时目录
   export             从 Caddy 运行时目录导出 Root CA 并用 sops 加密私钥到 $CERT_DIR
   trust              将 Root CA ($CERT_DIR/root.crt) 导入 macOS 系统钥匙串（需 sudo）
@@ -60,6 +63,7 @@ link_path() {
 cmd_link() {
 	link_path "$CADDYFILE_SRC" "$CADDYFILE_DST"
 	link_path "$WWW_SRC" "$WWW_DST"
+	link_path "$LOCAL_WWW_SRC" "$LOCAL_WWW_DST"
 }
 
 cmd_import() {

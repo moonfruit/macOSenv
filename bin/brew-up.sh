@@ -108,7 +108,7 @@ fi
 
 cleanup-fonts
 
-updater="$ENV/etc/pac/update-homebrew.sh"
+updater="$ENV/var/www/update-homebrew.sh"
 [[ -e "$updater" ]] && "$updater"
 
 OUTPUT=$(brew-outdated.py)

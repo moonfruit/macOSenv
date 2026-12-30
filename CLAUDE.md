@@ -16,6 +16,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - **`lib/bash/`** — 可复用的 bash 函数库，包括 `color.sh`、`docker.sh`、`fs.sh`、`github.sh`、`java.sh`、`json.sh`、`native.sh`，通过 `source` 引入。
 - **`package/`** — Git submodule。zsh 相关在 `package/zsh/` 下（`oh-my-zsh`、`powerlevel10k`、`fast-syntax-highlighting`、`zsh-autosuggestions`、`zsh-history-substring-search`），其余在 `package/` 顶层（`yyscripts`、`archey-osx`、`custom-alfred-iterm-scripts`、`gost`）。
 - **`preferences/`** — 应用偏好设置备份（Alfred、Chrome、iTerm、mpv 等）。
+- **`var/www/`** — 本地静态 Web 服务根目录（由 `etc/caddy/Caddyfile` 在 `127.0.0.1:7900` / `[::1]:7900` 提供服务，含 AriaNg、Gost UI、Homebrew 依赖图、`pac.js` 等）。
 
 ## 常用命令
 

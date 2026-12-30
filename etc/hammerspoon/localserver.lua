@@ -3,7 +3,7 @@ local paths = require("paths")
 local M = {}
 
 function M.new(interface)
-    local web = hs.httpserver.hsminweb.new(paths.etc .. "/pac")
+    local web = hs.httpserver.hsminweb.new(paths.var .. "/www")
     web:allowDirectory(true)
     web:bonjour(false)
     web:directoryIndex({ "index.html" })
